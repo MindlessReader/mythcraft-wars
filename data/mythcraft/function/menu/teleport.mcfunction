@@ -1,6 +1,8 @@
 # Handle teleport trigger — route to correct location coordinates
 # Values 1-7 = cities, 8-11 = skill locations
 
+data remove storage mythcraft:temp tp
+
 # Cities
 execute if score @s teleportLocation matches 1 run data modify storage mythcraft:temp tp set from storage mythcraft:config cities.City1.teleport
 execute if score @s teleportLocation matches 2 run data modify storage mythcraft:temp tp set from storage mythcraft:config cities.City2.teleport
@@ -28,6 +30,10 @@ execute if score @s teleportLocation matches 8 run function mythcraft:menu/annou
 execute if score @s teleportLocation matches 9 run function mythcraft:menu/announce_skill {skill:"Defense"}
 execute if score @s teleportLocation matches 10 run function mythcraft:menu/announce_skill {skill:"Magic"}
 execute if score @s teleportLocation matches 11 run function mythcraft:menu/announce_skill {skill:"Special"}
+
+# Unset teleport point (still the 0 64 0 placeholder): tell the player instead of teleporting
+execute unless data storage mythcraft:temp tp.x run return run function mythcraft:menu/teleport_unset with storage mythcraft:temp announce
+execute if data storage mythcraft:temp tp{x:0,y:64,z:0} run return run function mythcraft:menu/teleport_unset with storage mythcraft:temp announce
 
 # Execute teleport
 function mythcraft:menu/doteleport with storage mythcraft:temp tp
