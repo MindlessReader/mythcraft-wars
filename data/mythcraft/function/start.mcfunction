@@ -158,6 +158,7 @@ scoreboard objectives add selectClass trigger
 # player menu triggers
 scoreboard objectives add openMenu trigger
 scoreboard objectives add joinTeam trigger
+scoreboard objectives add adminNav trigger
 scoreboard objectives add teleportLocation trigger
 
 # admin menu

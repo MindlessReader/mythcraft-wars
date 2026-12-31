@@ -16,4 +16,7 @@ $data modify storage mythcraft:temp currentYaw set from storage mythcraft:config
 $data modify storage mythcraft:temp currentPitch set from storage mythcraft:config $(path).teleport.pitch
 $data modify storage mythcraft:temp path set value "$(path)"
 $data modify storage mythcraft:temp locName set value "$(locName)"
+# remembered for the "Set to my position" button (trigger adminNav 90 → apply/teleport_here)
+data modify storage mythcraft:nav teleportHere.path set from storage mythcraft:temp path
+data modify storage mythcraft:nav teleportHere.locName set from storage mythcraft:temp locName
 function mythcraft:config/show/teleport with storage mythcraft:temp

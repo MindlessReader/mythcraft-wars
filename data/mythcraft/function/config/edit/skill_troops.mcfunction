@@ -2,6 +2,7 @@
 # Params: $(skill)
 
 # Default all to false (stored as strings so macro substitution produces bare true/false keywords for dialog initial:)
+$function mythcraft:config/skill_num {skill:$(skill)}
 data modify storage mythcraft:temp hasPillager set value "false"
 data modify storage mythcraft:temp hasVindicator set value "false"
 data modify storage mythcraft:temp hasZombie set value "false"

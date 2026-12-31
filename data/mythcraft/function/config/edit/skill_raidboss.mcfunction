@@ -2,6 +2,7 @@
 # Params: $(skill)
 
 # Default all to false
+$function mythcraft:config/skill_num {skill:$(skill)}
 data modify storage mythcraft:temp hasGiantSlime set value "false"
 data modify storage mythcraft:temp hasWarden set value "false"
 data modify storage mythcraft:temp hasTheTwins set value "false"

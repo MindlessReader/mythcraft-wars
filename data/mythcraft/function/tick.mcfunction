@@ -48,6 +48,8 @@ execute as @a[scores={teleportLocation=1..11}] run function mythcraft:menu/telep
 execute as @a[tag=admin,scores={openMenu=4}] run function mythcraft:admin/open
 execute as @a[tag=!admin,scores={openMenu=4}] run scoreboard players set @s openMenu 0
 scoreboard players enable @a[tag=admin] adminAction
+scoreboard players enable @a[tag=admin] adminNav
+execute as @a[tag=admin,scores={adminNav=1..}] run function mythcraft:admin/nav
 execute as @a[tag=admin,scores={adminAction=1}] run function mythcraft:config/open
 execute as @a[tag=admin,scores={adminAction=1}] run scoreboard players set @s adminAction 0
 execute as @a[tag=admin,scores={adminAction=2}] run function mythcraft:admin/conquer/open
