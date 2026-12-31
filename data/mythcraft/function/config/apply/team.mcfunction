@@ -7,3 +7,6 @@ $data modify storage mythcraft:config teams.$(teamId).trimPatternHead set value 
 $data modify storage mythcraft:config teams.$(teamId).trimPattern set value "$(trimPattern)"
 # Navigate back to teams menu
 function mythcraft:config/show/teams_menu
+
+# report config values that would break the game silently
+function mythcraft:config/validate/run

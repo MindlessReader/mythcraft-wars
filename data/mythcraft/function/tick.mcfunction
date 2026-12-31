@@ -15,6 +15,8 @@ execute as @a[scores={selectClass=1..3}] run function mythcraft:selectclass
 execute as @a unless score @s playerId matches 1.. run function mythcraft:spells/assign_player_id
 
 # default class + enable trigger for new players
+execute as @a unless score @s characterLevel matches 1.. run scoreboard players set @s characterXP 0
+execute as @a unless score @s characterLevel matches 1.. run scoreboard players set @s characterLevel 1
 execute as @a unless score @s playerClass matches 1..3 run scoreboard players set @s playerClass 1
 execute as @a unless score @s selectClass matches 0.. run scoreboard players enable @s selectClass
 
@@ -106,17 +108,18 @@ execute as @e[type=marker,tag=mortarField] at @s run function mythcraft:mortar/f
 kill @e[type=experience_orb]
 execute as @a at @s run function mythcraft:troop_indicator/update
 
-# activate mobs
-execute as @a[tag=enableTroops,team=Team1] at @s run effect clear @e[tag=cityTroop,distance=..10,team=!Team1] slowness
-execute as @a[tag=enableTroops,team=Team2] at @s run effect clear @e[tag=cityTroop,distance=..10,team=!Team2] slowness
+# activate mobs near players (every 5 ticks is indistinguishable in play)
+scoreboard players add #activateTick mathCounter 1
+execute if score #activateTick mathCounter matches 5.. run function mythcraft:troops/activate
 
 # team-tag vexes spawned by evoker troops (prevents friendly fire); only new vexes without a team,
 # and they join the team of the evoker that summoned them
 execute as @e[type=vex,team=] run function mythcraft:troops/vex_team
 
 # clean up slime troop split children instantly (Size:0 children inherit tags but not DeathLootTable)
-execute as @e[type=slime,tag=cityTroop,nbt={Size:0}] run data merge entity @s {DeathLootTable:"minecraft:empty"}
-kill @e[type=slime,tag=cityTroop,nbt={Size:0}]
+# (predicate instead of nbt={Size:0}; the predicate counts sizes from 1, so NBT Size 0 = size 1. nbt checks copy each slime's full data every tick)
+execute as @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest] run data merge entity @s {DeathLootTable:"minecraft:empty"}
+kill @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest]
 
 # god mode: one-hit strength + bypass troop grace period (separate from debugMode to avoid log spam)
 execute as @a[tag=godMode] run effect give @s minecraft:strength infinite 100 true

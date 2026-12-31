@@ -25,3 +25,6 @@ function mythcraft:setup/sidebar_city {cityId:City7, displayScore:-8}
 
 # Re-open config menu
 function mythcraft:config/open
+
+# report config values that would break the game silently
+function mythcraft:config/validate/run

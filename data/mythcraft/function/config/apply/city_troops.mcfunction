@@ -57,3 +57,6 @@ $execute if data storage mythcraft:temp {bossslime:1} run data modify storage my
 
 # Return to city editor
 $function mythcraft:config/edit/city {cityId:$(cityId),cityNum:$(cityNum)}
+
+# report config values that would break the game silently
+function mythcraft:config/validate/run

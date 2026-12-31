@@ -5,3 +5,6 @@ $data modify storage mythcraft:config skillLocations.$(skill).troopCap set value
 $data modify storage mythcraft:config skillLocations.$(skill).bossCap set value $(bossCap)
 # Navigate back to skills menu
 function mythcraft:config/show/skills_menu
+
+# report config values that would break the game silently
+function mythcraft:config/validate/run

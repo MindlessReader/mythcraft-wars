@@ -8,3 +8,6 @@ $data modify storage mythcraft:config cities.$(cityId).troopCap set value $(troo
 $data modify storage mythcraft:config cities.$(cityId).bossCap set value $(bossCap)
 # Navigate back to cities menu
 function mythcraft:config/show/cities_menu
+
+# report config values that would break the game silently
+function mythcraft:config/validate/run
