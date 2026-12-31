@@ -4,6 +4,7 @@ schedule clear mythcraft:quests/timer
 
 # Mark game as fully over (endGame: 0=not started, 1=endgame running, 2=game over)
 scoreboard players set QuestTracker endGame 2
+scoreboard players set QuestTracker gameRunning 0
 scoreboard players set QuestTracker questTimer 0
 
 # Disable enableTroops

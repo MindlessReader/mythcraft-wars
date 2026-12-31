@@ -3,9 +3,16 @@ execute as @e[type=player,scores={needsRekit=1}] run function mythcraft:rekit
 # victory points bar for everyone online, including players who joined since the last update
 bossbar set mythcraft:victorypointsbar players @a
 
+# city rewards for team members who missed a capture (offline, or not on the team yet)
+execute if score QuestTracker gameRunning matches 1 as @a[team=Team1] unless score @s rewardSeq = #latest captureSeq run function mythcraft:rewards/catch_up
+execute if score QuestTracker gameRunning matches 1 as @a[team=Team2] unless score @s rewardSeq = #latest captureSeq run function mythcraft:rewards/catch_up
+
 # class selection trigger
 scoreboard players enable @a selectClass
 execute as @a[scores={selectClass=1..3}] run function mythcraft:selectclass
+
+# unique id per player (fireball kill credit)
+execute as @a unless score @s playerId matches 1.. run function mythcraft:spells/assign_player_id
 
 # default class + enable trigger for new players
 execute as @a unless score @s playerClass matches 1..3 run scoreboard players set @s playerClass 1
@@ -29,6 +36,9 @@ scoreboard players enable @a openMenu
 execute as @a[scores={openMenu=1}] run function mythcraft:menu/open
 execute as @a[scores={openMenu=2}] run function mythcraft:menu/classselect_open
 execute as @a[scores={openMenu=3}] run function mythcraft:menu/questhistory_open
+execute as @a[scores={openMenu=5}] run function mythcraft:menu/teamselect_open
+scoreboard players enable @a joinTeam
+execute as @a[scores={joinTeam=1..2}] run function mythcraft:menu/join_team
 
 # Teleport
 scoreboard players enable @a teleportLocation
@@ -49,6 +59,8 @@ execute as @a[tag=admin,scores={adminAction=7}] run function mythcraft:admin/res
 execute as @a[tag=admin,scores={adminAction=8}] run function mythcraft:admin/give_markers
 execute as @a[tag=admin,scores={adminAction=9}] run function mythcraft:admin/delete_markers
 execute as @a[tag=admin,scores={adminAction=10}] run function mythcraft:admin/delete_markers_confirm
+execute as @a[tag=admin,scores={adminAction=11}] run function mythcraft:admin/reset_game
+execute as @a[tag=admin,scores={adminAction=12}] run function mythcraft:admin/reset_game_confirm
 execute as @a[tag=admin,scores={adminAction=20}] run function mythcraft:admin/marker/stop
 execute as @a[tag=admin,scores={adminAction=21}] run function mythcraft:admin/marker/confirm
 
@@ -96,9 +108,9 @@ execute as @a at @s run function mythcraft:troop_indicator/update
 execute as @a[tag=enableTroops,team=Team1] at @s run effect clear @e[tag=cityTroop,distance=..10,team=!Team1] slowness
 execute as @a[tag=enableTroops,team=Team2] at @s run effect clear @e[tag=cityTroop,distance=..10,team=!Team2] slowness
 
-# team-tag vexes spawned by evoker troops (prevents friendly fire)
-execute as @e[type=evoker,tag=cityTroop,team=Team1] at @s run team join Team1 @e[type=vex,distance=..32]
-execute as @e[type=evoker,tag=cityTroop,team=Team2] at @s run team join Team2 @e[type=vex,distance=..32]
+# team-tag vexes spawned by evoker troops (prevents friendly fire); only new vexes without a team,
+# and they join the team of the evoker that summoned them
+execute as @e[type=vex,team=] run function mythcraft:troops/vex_team
 
 # clean up slime troop split children instantly (Size:0 children inherit tags but not DeathLootTable)
 execute as @e[type=slime,tag=cityTroop,nbt={Size:0}] run data merge entity @s {DeathLootTable:"minecraft:empty"}

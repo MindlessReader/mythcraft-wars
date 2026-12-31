@@ -4,6 +4,10 @@ $function mythcraft:setup/sidebar_color {cityId:$(cityId), teamName:$(teamName)}
 
 # grant city rewards from config
 $execute as @a[team=$(teamName)] run function mythcraft:rewards/grant_city_rewards {cityId:$(cityId)}
+# record the capture so team members who are offline now get the rewards when they're back (rewards/catch_up)
+scoreboard players add #latest captureSeq 1
+$scoreboard players operation $(cityId) captureSeq = #latest captureSeq
+$scoreboard players operation @a[team=$(teamName)] rewardSeq = #latest captureSeq
 function mythcraft:rewards/update_city_buffs
 
 # if current quest is to capture this city and is active, set current quest winner to this team and call quest end

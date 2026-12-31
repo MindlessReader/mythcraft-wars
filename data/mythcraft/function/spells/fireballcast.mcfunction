@@ -11,6 +11,8 @@ execute as @s[team=Team2] run summon area_effect_cloud ^0 ^1.5 ^1 {Tags:["fireba
 data modify entity @e[tag=newFireball,limit=1,sort=nearest] Rotation set from entity @s Rotation
 #copy magic level for scaling
 scoreboard players operation @e[tag=newFireball,limit=1,sort=nearest] levelMagic = @s levelMagic
+#copy caster id so damage and kills are credited to the caster
+scoreboard players operation @e[tag=newFireball,limit=1,sort=nearest] playerId = @s playerId
 tag @e[tag=newFireball] remove newFireball
 #replace hand with cooldown indicator
 item replace entity @s weapon.mainhand with breeze_rod[enchantments={"minecraft:vanishing_curse":1},max_stack_size=1,tooltip_display={hidden_components:["minecraft:enchantments"]},custom_data={mythcraft_fireballempty:1b}] 1

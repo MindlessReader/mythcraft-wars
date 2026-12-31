@@ -1,0 +1,3 @@
+# Confirm before resetting the game
+scoreboard players set @s adminAction 0
+dialog show @s {type:"minecraft:multi_action",title:"Reset Game",pause:true,body:{type:"minecraft:plain_message",contents:{text:"This ends any running game and resets city ownership, victory points, team skills, player levels, quests, the raid boss and game stats. Config and teams are kept. Are you sure?",color:"red"}},columns:2,actions:[{label:{text:"Yes, Reset",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger adminAction set 12"}},{label:{text:"Cancel"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 4"}}]}

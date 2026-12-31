@@ -132,5 +132,14 @@ execute if entity @s[tag=admin] run data modify storage mythcraft:temp adminLabe
 execute if entity @s[tag=admin] run data modify storage mythcraft:temp adminColor set value "red"
 execute if entity @s[tag=admin] run data modify storage mythcraft:temp adminCommand set value "trigger openMenu set 4"
 
+# Join Team button: only when no game is running or the player isn't on a team yet (spacer otherwise)
+data modify storage mythcraft:temp joinLabel set value " "
+data modify storage mythcraft:temp joinColor set value "white"
+data modify storage mythcraft:temp joinCommand set value "trigger openMenu set 1"
+execute unless score QuestTracker gameRunning matches 1 run data modify storage mythcraft:temp joinLabel set value "Join Team"
+execute unless entity @s[team=Team1] unless entity @s[team=Team2] run data modify storage mythcraft:temp joinLabel set value "Join Team"
+execute if data storage mythcraft:temp {joinLabel:"Join Team"} run data modify storage mythcraft:temp joinColor set value "green"
+execute if data storage mythcraft:temp {joinLabel:"Join Team"} run data modify storage mythcraft:temp joinCommand set value "trigger openMenu set 5"
+
 # Show the dialog
 function mythcraft:menu/show with storage mythcraft:temp

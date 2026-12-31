@@ -1,0 +1,3 @@
+# Team selector dialog
+# Macro params: $(team1Name), $(team1Color), $(team2Name), $(team2Color), $(currentTeam)
+$dialog show @s {type:"minecraft:multi_action",title:"Join Team",pause:true,body:{type:"minecraft:plain_message",contents:"Current team: $(currentTeam)\n\nOnce a game has started you can't switch teams."},columns:2,actions:[{label:{text:"$(team1Name)",color:"$(team1Color)"},width:150,action:{type:"minecraft:run_command",command:"trigger joinTeam set 1"}},{label:{text:"$(team2Name)",color:"$(team2Color)"},width:150,action:{type:"minecraft:run_command",command:"trigger joinTeam set 2"}},{label:{text:"Back"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 1"}}]}

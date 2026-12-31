@@ -147,6 +147,9 @@ execute as @a unless score @s levelSpecial matches -2147483648.. run scoreboard 
 scoreboard objectives add needsRekit deathCount
 scoreboard objectives add mathCounter dummy
 scoreboard objectives add endGame dummy
+scoreboard objectives add gameRunning dummy
+scoreboard objectives add captureSeq dummy
+scoreboard objectives add rewardSeq dummy
 
 # class system
 scoreboard objectives add playerClass dummy
@@ -154,6 +157,7 @@ scoreboard objectives add selectClass trigger
 
 # player menu triggers
 scoreboard objectives add openMenu trigger
+scoreboard objectives add joinTeam trigger
 scoreboard objectives add teleportLocation trigger
 
 # admin menu
@@ -228,6 +232,8 @@ tag @e remove _fbTeam1
 tag @e remove _fbTeam2
 
 execute unless score QuestTracker endGame matches -2147483648.. run scoreboard players set QuestTracker endGame 0
+execute unless score QuestTracker gameRunning matches -2147483648.. run scoreboard players set QuestTracker gameRunning 0
+execute unless score #latest captureSeq matches -2147483648.. run scoreboard players set #latest captureSeq 0
 
 # set constants
 scoreboard players set C_0 mathCounter 0
@@ -294,6 +300,8 @@ scoreboard objectives add magicSpellCooldown dummy
 scoreboard objectives add _spellLifetime dummy
 scoreboard objectives add _fbBurnTimer dummy
 scoreboard objectives add _fbSubTick dummy
+scoreboard objectives add playerId dummy
+scoreboard objectives add _fbOwner dummy
 
 # Display
 scoreboard objectives add display dummy

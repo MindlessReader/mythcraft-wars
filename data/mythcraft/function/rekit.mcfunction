@@ -54,6 +54,9 @@ execute if score City6 cityOwnership matches 2 as @s[team=Team2] run function my
 execute if score City7 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City7"}
 execute if score City7 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City7"}
 
+# the kit above includes every owned city's rewards, so nothing is left to catch up on
+scoreboard players operation @s rewardSeq = #latest captureSeq
+
 # Magic Spell - Fireball
 execute as @s[team=Team1] run scoreboard players operation @s levelMagic = Team1 levelMagic
 execute as @s[team=Team2] run scoreboard players operation @s levelMagic = Team2 levelMagic
