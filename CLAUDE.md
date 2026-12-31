@@ -36,7 +36,7 @@ Config fields in `mythcraft:config` storage:
 - **Raid boss reward pool:** `rewards.raidBossPool` (string list — ALL enabled rewards granted on kill, not random pick)
 - **XP thresholds:** `xp.character.level2`-`level5` (character leveling, per-player), `xp.skill.level1`-`level5` (skill leveling, per-team); synced to scoreboards via `config/sync_xp`
 
-Display text uses the "resolve into temp, call helper with macros" pattern: values are read from `mythcraft:config` into `mythcraft:temp` storage via `data modify`, then passed to helper functions via `function ... with storage mythcraft:temp` so they become `$(paramName)` macro parameters. This avoids `{nbt:...,storage:...,interpret:true}` which does not work reliably for bossbars, titles, or entity CustomName.
+Display text uses the "resolve into temp, call helper with macros" pattern: values are read from `mythcraft:config` into `mythcraft:temp` storage via `data modify`, then passed to helper functions via `function ... with storage mythcraft:temp` so they become `$(paramName)` macro parameters. This avoids `{nbt:...,storage:...,interpret:true}` which does not work reliably for bossbars, titles, or entity CustomName. On 26.3, any `{nbt:...,storage:...}` text component reading a string (tellraw, titles, action bar) must have `interpret:true`; without it the client shows the raw SNBT, in quotes and syntax-highlighted green (tested in chat, title and action bar on 26.3).
 
 ### In-Game Config Editor
 

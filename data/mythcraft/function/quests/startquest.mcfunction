@@ -55,14 +55,14 @@ schedule function mythcraft:quests/timer 1s
 
 # announce and call relevant announcement function for detailed description
 tellraw @a {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
-tellraw @a [{nbt:"typeText",storage:"mythcraft:quest"},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest"},{text:"\nReward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest"}]
+tellraw @a [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:"\nReward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
 execute if score QuestTracker questType matches 1 run function mythcraft:quests/announce/conquerquest
 execute if score QuestTracker questType matches 2 run function mythcraft:quests/announce/killquest
 tellraw @a {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
 function mythcraft:debug/quest_start with storage mythcraft:quest
 
 title @a title {bold:true,color:"#FFD700",text:"New Quest"}
-title @a subtitle [{nbt:"typeText",storage:"mythcraft:quest"},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest"},{text:" / Reward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest"}]
+title @a subtitle [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:" / Reward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
 
 # start actionbar loop
 function mythcraft:quests/actionbar
