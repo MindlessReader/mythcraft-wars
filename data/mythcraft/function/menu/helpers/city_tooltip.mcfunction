@@ -1,4 +1,4 @@
-# Fill mythcraft:temp city$(n)Owner/OwnerColor/Vp/Rewards for the city button tooltip in the main menu
+# Fill mythcraft:temp city$(n)Owner/OwnerColor/Vp/Rewards (shown as "Benefits") for the city button tooltip in the main menu
 $function mythcraft:rewards/city_reward_text {cityId:City$(n)}
 $data modify storage mythcraft:temp city$(n)Rewards set from storage mythcraft:temp cityRewardText
 $data modify storage mythcraft:temp city$(n)Vp set from storage mythcraft:config cities.City$(n).vpValue

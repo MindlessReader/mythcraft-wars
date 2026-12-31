@@ -20,11 +20,11 @@ data modify storage mythcraft:rewards buff_speed set value "Speed (5:00)"
 data modify storage mythcraft:rewards buff_health_boost set value "Health Boost II (5:00)"
 data modify storage mythcraft:rewards buff_strength set value "Strength (5:00)"
 
-# City buffs last while the city is held (the names above are for quest rewards)
-data modify storage mythcraft:rewards cityBuffNames.buff_resistance set value "Resistance (while held)"
-data modify storage mythcraft:rewards cityBuffNames.buff_speed set value "Speed (while held)"
-data modify storage mythcraft:rewards cityBuffNames.buff_health_boost set value "Health Boost II (while held)"
-data modify storage mythcraft:rewards cityBuffNames.buff_strength set value "Strength (while held)"
+# City buff names for the menu tooltip and capture messages (no duration: they last while the city is owned)
+data modify storage mythcraft:rewards cityBuffNames.buff_resistance set value "Resistance"
+data modify storage mythcraft:rewards cityBuffNames.buff_speed set value "Speed"
+data modify storage mythcraft:rewards cityBuffNames.buff_health_boost set value "Health Boost II"
+data modify storage mythcraft:rewards cityBuffNames.buff_strength set value "Strength"
 
 # Equipment rewards
 data modify storage mythcraft:rewards nourishing_bread set value "64 Nourishing Bread"
