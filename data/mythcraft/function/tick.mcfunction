@@ -1,5 +1,8 @@
 execute as @e[type=player,scores={needsRekit=1}] run function mythcraft:rekit
 
+# victory points bar for everyone online, including players who joined since the last update
+bossbar set mythcraft:victorypointsbar players @a
+
 # class selection trigger
 scoreboard players enable @a selectClass
 execute as @a[scores={selectClass=1..3}] run function mythcraft:selectclass

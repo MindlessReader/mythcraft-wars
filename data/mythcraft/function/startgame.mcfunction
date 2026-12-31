@@ -146,6 +146,17 @@ data modify storage mythcraft:raidboss spawnPending set value 0b
 data modify storage mythcraft:raidboss rewardText set value ""
 function mythcraft:raidboss/schedule_spawn
 
+# reset city ownership: every city starts unaligned; respawn/sync_city replaces troops left from
+# the previous owner (including ones in unloaded chunks, once they load)
+scoreboard players set City1 cityOwnership 0
+scoreboard players set City2 cityOwnership 0
+scoreboard players set City3 cityOwnership 0
+scoreboard players set City4 cityOwnership 0
+scoreboard players set City5 cityOwnership 0
+scoreboard players set City6 cityOwnership 0
+scoreboard players set City7 cityOwnership 0
+function mythcraft:setup/sidebar_refresh
+
 # reset city buff flags and recompute from config
 function mythcraft:rewards/update_city_buffs
 

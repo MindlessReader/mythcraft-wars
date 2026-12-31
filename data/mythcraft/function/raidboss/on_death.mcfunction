@@ -20,7 +20,7 @@ scoreboard players operation @a[team=Team1] victoryPoints = Team1 victoryPoints
 scoreboard players operation @a[team=Team2] victoryPoints = Team2 victoryPoints
 
 # Update bossbar
-execute as @a run bossbar set mythcraft:victorypointsbar players @s
+bossbar set mythcraft:victorypointsbar players @a
 data modify storage mythcraft:temp team1Name set from storage mythcraft:config teams.Team1.name
 data modify storage mythcraft:temp team1Color set from storage mythcraft:config teams.Team1.color
 data modify storage mythcraft:temp team2Name set from storage mythcraft:config teams.Team2.name

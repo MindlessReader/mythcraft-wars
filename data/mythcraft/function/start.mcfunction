@@ -1,4 +1,7 @@
 say Initializing Mythcraft Wars...
+# Runs on every /reload and server start. Game state (ownership, VP, levels, quest state) is only
+# initialized when missing, so a reload or restart mid-game keeps the game going.
+# Per-game resets live in startgame.mcfunction.
 # load world config defaults (only on first run — dialog edits persist across reloads)
 execute unless data storage mythcraft:config cities run function mythcraft:config
 # initialize teleport coordinates if missing (for worlds created before this feature)
@@ -44,7 +47,7 @@ data modify storage mythcraft:temp team1Color set from storage mythcraft:config 
 data modify storage mythcraft:temp team2Name set from storage mythcraft:config teams.Team2.name
 data modify storage mythcraft:temp team2Color set from storage mythcraft:config teams.Team2.color
 function mythcraft:setup/bossbar with storage mythcraft:temp
-execute as @a run bossbar set mythcraft:victorypointsbar players @s
+bossbar set mythcraft:victorypointsbar players @a
 # statistics scoreboards
 scoreboard objectives add totalGameDeaths deathCount
 scoreboard objectives add totalGameKills totalKillCount
@@ -55,8 +58,8 @@ scoreboard objectives add citiesConquered dummy
 scoreboard objectives add victoryPoints dummy
 scoreboard objectives modify victoryPoints displayname "Victory Points"
 
-scoreboard players set Team1 victoryPoints 0
-scoreboard players set Team2 victoryPoints 0
+execute unless score Team1 victoryPoints matches -2147483648.. run scoreboard players set Team1 victoryPoints 0
+execute unless score Team2 victoryPoints matches -2147483648.. run scoreboard players set Team2 victoryPoints 0
 
 # add location id scoreboard
 scoreboard objectives add locationId dummy
@@ -84,13 +87,13 @@ scoreboard players set City5 locationId 5
 scoreboard players set City6 locationId 6
 scoreboard players set City7 locationId 7
 # set city ownership
-scoreboard players set City1 cityOwnership 0
-scoreboard players set City2 cityOwnership 0
-scoreboard players set City3 cityOwnership 0
-scoreboard players set City4 cityOwnership 0
-scoreboard players set City5 cityOwnership 0
-scoreboard players set City6 cityOwnership 0
-scoreboard players set City7 cityOwnership 0
+execute unless score City1 cityOwnership matches -2147483648.. run scoreboard players set City1 cityOwnership 0
+execute unless score City2 cityOwnership matches -2147483648.. run scoreboard players set City2 cityOwnership 0
+execute unless score City3 cityOwnership matches -2147483648.. run scoreboard players set City3 cityOwnership 0
+execute unless score City4 cityOwnership matches -2147483648.. run scoreboard players set City4 cityOwnership 0
+execute unless score City5 cityOwnership matches -2147483648.. run scoreboard players set City5 cityOwnership 0
+execute unless score City6 cityOwnership matches -2147483648.. run scoreboard players set City6 cityOwnership 0
+execute unless score City7 cityOwnership matches -2147483648.. run scoreboard players set City7 cityOwnership 0
 # (cityConquerProgress/cityConquerValue no longer used — dynamic troop system uses troopCount/bossCount)
 
 # add team xp and levels
@@ -114,39 +117,31 @@ scoreboard players set Magic locationId 10
 scoreboard players set Special locationId 11
 
 # reset all skill levels and xp (includes offline players)
-scoreboard players reset * xpAttack
-scoreboard players reset * xpDefense
-scoreboard players reset * xpMagic
-scoreboard players reset * xpSpecial
-scoreboard players reset * levelAttack
-scoreboard players reset * levelDefense
-scoreboard players reset * levelMagic
-scoreboard players reset * levelSpecial
 
 # set xp and levels for teams
-scoreboard players set Team1 xpAttack 0
-scoreboard players set Team1 xpDefense 0
-scoreboard players set Team1 xpMagic 0
-scoreboard players set Team1 xpSpecial 0
-scoreboard players set Team1 levelAttack 0
-scoreboard players set Team1 levelDefense 0
-scoreboard players set Team1 levelMagic 0
-scoreboard players set Team1 levelSpecial 0
+execute unless score Team1 xpAttack matches -2147483648.. run scoreboard players set Team1 xpAttack 0
+execute unless score Team1 xpDefense matches -2147483648.. run scoreboard players set Team1 xpDefense 0
+execute unless score Team1 xpMagic matches -2147483648.. run scoreboard players set Team1 xpMagic 0
+execute unless score Team1 xpSpecial matches -2147483648.. run scoreboard players set Team1 xpSpecial 0
+execute unless score Team1 levelAttack matches -2147483648.. run scoreboard players set Team1 levelAttack 0
+execute unless score Team1 levelDefense matches -2147483648.. run scoreboard players set Team1 levelDefense 0
+execute unless score Team1 levelMagic matches -2147483648.. run scoreboard players set Team1 levelMagic 0
+execute unless score Team1 levelSpecial matches -2147483648.. run scoreboard players set Team1 levelSpecial 0
 
-scoreboard players set Team2 xpAttack 0
-scoreboard players set Team2 xpDefense 0
-scoreboard players set Team2 xpMagic 0
-scoreboard players set Team2 xpSpecial 0
-scoreboard players set Team2 levelAttack 0
-scoreboard players set Team2 levelDefense 0
-scoreboard players set Team2 levelMagic 0
-scoreboard players set Team2 levelSpecial 0
+execute unless score Team2 xpAttack matches -2147483648.. run scoreboard players set Team2 xpAttack 0
+execute unless score Team2 xpDefense matches -2147483648.. run scoreboard players set Team2 xpDefense 0
+execute unless score Team2 xpMagic matches -2147483648.. run scoreboard players set Team2 xpMagic 0
+execute unless score Team2 xpSpecial matches -2147483648.. run scoreboard players set Team2 xpSpecial 0
+execute unless score Team2 levelAttack matches -2147483648.. run scoreboard players set Team2 levelAttack 0
+execute unless score Team2 levelDefense matches -2147483648.. run scoreboard players set Team2 levelDefense 0
+execute unless score Team2 levelMagic matches -2147483648.. run scoreboard players set Team2 levelMagic 0
+execute unless score Team2 levelSpecial matches -2147483648.. run scoreboard players set Team2 levelSpecial 0
 
 # set player levels for online players
-scoreboard players set @a levelAttack 0
-scoreboard players set @a levelDefense 0
-scoreboard players set @a levelMagic 0
-scoreboard players set @a levelSpecial 0
+execute as @a unless score @s levelAttack matches -2147483648.. run scoreboard players set @s levelAttack 0
+execute as @a unless score @s levelDefense matches -2147483648.. run scoreboard players set @s levelDefense 0
+execute as @a unless score @s levelMagic matches -2147483648.. run scoreboard players set @s levelMagic 0
+execute as @a unless score @s levelSpecial matches -2147483648.. run scoreboard players set @s levelSpecial 0
 
 # misc scoreboards
 scoreboard objectives add needsRekit deathCount
@@ -220,12 +215,9 @@ scoreboard objectives add _prevSkillLevel dummy
 scoreboard players set TroopKill skillXPReward 1
 
 # reset all players
-scoreboard players reset * characterXP
-scoreboard players reset * characterLevel
-scoreboard players set @a characterXP 0
-scoreboard players set @a characterLevel 1
-scoreboard players reset * totemCharge
-scoreboard players set @a totemCharge 0
+execute as @a unless score @s characterXP matches -2147483648.. run scoreboard players set @s characterXP 0
+execute as @a unless score @s characterLevel matches -2147483648.. run scoreboard players set @s characterLevel 1
+execute as @a unless score @s totemCharge matches -2147483648.. run scoreboard players set @s totemCharge 0
 
 # clean up mortar entities and scores
 function mythcraft:mortar/cleanup
@@ -235,7 +227,7 @@ tag @e remove _fireballBurn
 tag @e remove _fbTeam1
 tag @e remove _fbTeam2
 
-scoreboard players set QuestTracker endGame 0
+execute unless score QuestTracker endGame matches -2147483648.. run scoreboard players set QuestTracker endGame 0
 
 # set constants
 scoreboard players set C_0 mathCounter 0
@@ -259,24 +251,23 @@ scoreboard objectives add questLocationOwner dummy
 scoreboard objectives add victoryPointQuestsRemaining dummy
 scoreboard objectives add questsRemaining dummy
 
-scoreboard players set Team1 questKills 0
-scoreboard players set Team2 questKills 0
+execute unless score Team1 questKills matches -2147483648.. run scoreboard players set Team1 questKills 0
+execute unless score Team2 questKills matches -2147483648.. run scoreboard players set Team2 questKills 0
 
 # quest history
-data remove storage mythcraft:questhistory log
-data modify storage mythcraft:questhistory log set value []
+execute unless data storage mythcraft:questhistory log run data modify storage mythcraft:questhistory log set value []
 
-scoreboard players set QuestTracker questWinner -1
-scoreboard players set QuestTracker questType 0
-scoreboard players set QuestTracker questRewardType 0
-scoreboard players set QuestTracker questReward 0
-scoreboard players set QuestTracker questLocation 0
+execute unless score QuestTracker questWinner matches -2147483648.. run scoreboard players set QuestTracker questWinner -1
+execute unless score QuestTracker questType matches -2147483648.. run scoreboard players set QuestTracker questType 0
+execute unless score QuestTracker questRewardType matches -2147483648.. run scoreboard players set QuestTracker questRewardType 0
+execute unless score QuestTracker questReward matches -2147483648.. run scoreboard players set QuestTracker questReward 0
+execute unless score QuestTracker questLocation matches -2147483648.. run scoreboard players set QuestTracker questLocation 0
 
-execute store result score QuestTracker victoryPointQuestsRemaining run data get storage mythcraft:config game.vpQuestCount
-execute store result score QuestTracker questsRemaining run data get storage mythcraft:config game.questCount
-scoreboard players set QuestTracker questTimer 0
-scoreboard players set QuestTracker questTimerMin 0
-scoreboard players set QuestTracker questTimerSec 0
+execute unless score QuestTracker victoryPointQuestsRemaining matches -2147483648.. store result score QuestTracker victoryPointQuestsRemaining run data get storage mythcraft:config game.vpQuestCount
+execute unless score QuestTracker questsRemaining matches -2147483648.. store result score QuestTracker questsRemaining run data get storage mythcraft:config game.questCount
+execute unless score QuestTracker questTimer matches -2147483648.. run scoreboard players set QuestTracker questTimer 0
+execute unless score QuestTracker questTimerMin matches -2147483648.. run scoreboard players set QuestTracker questTimerMin 0
+execute unless score QuestTracker questTimerSec matches -2147483648.. run scoreboard players set QuestTracker questTimerSec 0
 
 # buff time remaining (quest rewards)
 scoreboard objectives add BuffResistance dummy
@@ -337,7 +328,7 @@ execute if score City5 graceTimer matches 1.. run schedule function mythcraft:re
 execute if score City6 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
 execute if score City7 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
 
-function mythcraft:respawn/init_counts
+execute unless score City1 troopCount matches -2147483648.. run function mythcraft:respawn/init_counts
 function mythcraft:respawn/respawn_pass
 function mythcraft:respawn/regen_check
 function mythcraft:respawn/regen_tick

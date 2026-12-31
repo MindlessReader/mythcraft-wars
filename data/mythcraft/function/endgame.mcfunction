@@ -50,14 +50,14 @@ function mythcraft:endgame_addvp with storage mythcraft:temp
 
 # Tiebreak: set flag before incrementing VP so announce function can detect it
 data modify storage mythcraft:temp tiebreakApplied set value 0
-execute if score Team1 victoryPoints = Team2 victoryPoints if score City3 cityOwnership matches 1..2 run data modify storage mythcraft:temp tiebreakApplied set value 1
-execute if score Team1 victoryPoints = Team2 victoryPoints if score City3 cityOwnership matches 1 run scoreboard players add Team1 victoryPoints 1
-execute if score Team1 victoryPoints = Team2 victoryPoints if score City3 cityOwnership matches 2 run scoreboard players add Team2 victoryPoints 1
+data modify storage mythcraft:temp tiebreakCity set value "City3"
+data modify storage mythcraft:temp tiebreakCity set from storage mythcraft:config tiebreakCity
+function mythcraft:endgame_tiebreak with storage mythcraft:temp
 
 # resolve display names for announcements
 data modify storage mythcraft:temp team1Name set from storage mythcraft:config teams.Team1.name
 data modify storage mythcraft:temp team1Color set from storage mythcraft:config teams.Team1.color
 data modify storage mythcraft:temp team2Name set from storage mythcraft:config teams.Team2.name
 data modify storage mythcraft:temp team2Color set from storage mythcraft:config teams.Team2.color
-data modify storage mythcraft:temp tiebreakCityName set from storage mythcraft:config cities.City3.name
+function mythcraft:endgame_tiebreak_name with storage mythcraft:temp
 function mythcraft:endgame_announce with storage mythcraft:temp

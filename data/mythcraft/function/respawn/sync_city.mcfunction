@@ -20,6 +20,11 @@ $execute if score $(cityName) cityOwnership matches 1 run data modify storage my
 $execute if score $(cityName) cityOwnership matches 2 run data modify storage mythcraft:temp teamName set value "Team2"
 $data modify storage mythcraft:temp cityDisplayName set from storage mythcraft:config cities.$(cityId).name
 
+# Remove troops left over from a previous owner (e.g. startgame reset ownership); the deficit respawns them
+$execute if score $(cityName) cityOwnership matches 0 run kill @e[type=!marker,tag=cityTroop,tag=$(cityName),team=!Unaligned]
+$execute if score $(cityName) cityOwnership matches 1 run kill @e[type=!marker,tag=cityTroop,tag=$(cityName),team=!Team1]
+$execute if score $(cityName) cityOwnership matches 2 run kill @e[type=!marker,tag=cityTroop,tag=$(cityName),team=!Team2]
+
 # Full respawn if regen completed (regenActive=2: wipe all troops, spawn fresh for even distribution)
 $execute if score $(cityName) regenActive matches 2 run function mythcraft:respawn/spawnall with storage mythcraft:temp
 $execute if score $(cityName) regenActive matches 2 if entity @a[tag=debugMode] run say [DEBUG] Sync $(cityName): full respawn (regen complete)

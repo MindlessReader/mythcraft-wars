@@ -10,7 +10,7 @@ function mythcraft:rewards/update_city_buffs
 $execute if score QuestTracker questWinner matches 0 if score QuestTracker questLocation = $(cityId) locationId run function mythcraft:quests/conquerquestattackreward {cityName:$(cityId), teamId:$(teamId), teamName:$(teamName)}
 
 # respawn troops
-$function mythcraft:respawn/spawnall {cityId:$(cityId), cityName:$(cityId), teamName:$(teamName), cityDisplayName:$(cityDisplayName)}
+$function mythcraft:respawn/spawnall {cityId:$(cityId), cityName:$(cityId), teamName:$(teamName), cityDisplayName:"$(cityDisplayName)"}
 $execute if score QuestTracker endGame matches 0 run function mythcraft:respawn/start_grace {cityId:$(cityId)}
 
 # reset troop counts to full caps
