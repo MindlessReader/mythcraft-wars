@@ -2,7 +2,7 @@
 
 A Minecraft datapack for team-based PvP conquest. Two teams compete across 7 cities and 4 skill locations through timed quests, city conquest, and dual progression systems. Capture cities for victory points, hold skill locations to power up your team, and level your character through combat.
 
-**Pack format:** 94 (Minecraft 1.21.11)
+**Pack format:** 121 (Minecraft 26.3)
 
 ## Player Menu
 

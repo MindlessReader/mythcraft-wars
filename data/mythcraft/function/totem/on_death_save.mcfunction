@@ -11,4 +11,4 @@ function mythcraft:totem/update
 # Start stealth (armor + totem invisible for 15s) via generic stealth system
 function mythcraft:stealth/start {seconds:15}
 # Hide totem item model (totem-specific, not in generic stealth)
-item modify entity @s weapon.offhand {function:"minecraft:set_components",components:{"minecraft:item_model":"mythcraft:invisible"}}
+item modify entity @s weapon.offhand {type:"minecraft:set_components",components:{"minecraft:item_model":"mythcraft:invisible"}}

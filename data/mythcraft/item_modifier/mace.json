@@ -1,17 +1,18 @@
-[
-  {
-    "function": "minecraft:set_components",
-    "components": {
-      "minecraft:enchantment_glint_override": true
-    },
-    "conditions": [
-      {
-        "condition": "minecraft:inverted",
+{
+  "type": "minecraft:sequence",
+  "functions": [
+    {
+      "type": "minecraft:set_components",
+      "components": {
+        "minecraft:enchantment_glint_override": true
+      },
+      "condition": {
+        "type": "minecraft:inverted",
         "term": {
-          "condition": "minecraft:all_of",
+          "type": "minecraft:all_of",
           "terms": [
             {
-              "condition": "minecraft:entity_scores",
+              "type": "minecraft:entity_scores",
               "entity": "this",
               "scores": {
                 "levelSpecial": {
@@ -21,7 +22,7 @@
               }
             },
             {
-              "condition": "minecraft:entity_scores",
+              "type": "minecraft:entity_scores",
               "entity": "this",
               "scores": {
                 "characterLevel": {
@@ -33,16 +34,14 @@
           ]
         }
       }
-    ]
-  },
-  {
-    "function": "minecraft:set_enchantments",
-    "enchantments": {
-      "minecraft:density": 1
     },
-    "conditions": [
-      {
-        "condition": "minecraft:entity_scores",
+    {
+      "type": "minecraft:set_enchantments",
+      "enchantments": {
+        "minecraft:density": 1
+      },
+      "condition": {
+        "type": "minecraft:entity_scores",
         "entity": "this",
         "scores": {
           "characterLevel": {
@@ -51,31 +50,27 @@
           }
         }
       }
-    ]
-  },
-  {
-    "function": "minecraft:set_enchantments",
-    "enchantments": {
-      "minecraft:density": 2
     },
-    "conditions": [
-      {
-        "condition": "minecraft:entity_scores",
+    {
+      "type": "minecraft:set_enchantments",
+      "enchantments": {
+        "minecraft:density": 2
+      },
+      "condition": {
+        "type": "minecraft:entity_scores",
         "entity": "this",
         "scores": {
           "characterLevel": 4
         }
       }
-    ]
-  },
-  {
-    "function": "minecraft:set_enchantments",
-    "enchantments": {
-      "minecraft:density": 3
     },
-    "conditions": [
-      {
-        "condition": "minecraft:entity_scores",
+    {
+      "type": "minecraft:set_enchantments",
+      "enchantments": {
+        "minecraft:density": 3
+      },
+      "condition": {
+        "type": "minecraft:entity_scores",
         "entity": "this",
         "scores": {
           "characterLevel": {
@@ -83,16 +78,14 @@
           }
         }
       }
-    ]
-  },
-  {
-    "function": "minecraft:set_enchantments",
-    "enchantments": {
-      "minecraft:wind_burst": 3
     },
-    "conditions": [
-      {
-        "condition": "minecraft:entity_scores",
+    {
+      "type": "minecraft:set_enchantments",
+      "enchantments": {
+        "minecraft:wind_burst": 3
+      },
+      "condition": {
+        "type": "minecraft:entity_scores",
         "entity": "this",
         "scores": {
           "levelSpecial": {
@@ -100,6 +93,6 @@
           }
         }
       }
-    ]
-  }
-]
+    }
+  ]
+}

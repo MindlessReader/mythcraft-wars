@@ -2,7 +2,7 @@
 # set_name interrupts consumption; scheduled restore gives compass back if it still gets eaten
 execute if predicate mythcraft:is_sneaking run tag @s add compassRestore
 execute if predicate mythcraft:is_sneaking run schedule function mythcraft:compass/restore 1t
-execute if predicate mythcraft:is_sneaking run item modify entity @s weapon {function:"set_name",name:"Compass"}
+execute if predicate mythcraft:is_sneaking run item modify entity @s weapon {type:"set_name",name:"Compass"}
 execute if predicate mythcraft:is_sneaking run function mythcraft:menu/open
 execute if predicate mythcraft:is_sneaking run advancement revoke @s only mythcraft:item/compass
 execute if predicate mythcraft:is_sneaking run return 1

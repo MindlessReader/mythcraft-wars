@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Mythcraft Wars is a Minecraft datapack for a team-based PvP conquest game. Two teams compete across 7 cities and 4 skill locations through quests, city conquest, and leveling. The game runs configurable timed quests (default: 10 quests, 5 min each), then a configurable endgame where victory points from city ownership determine the winner.
 
-- **Pack format:** 94 (Minecraft 1.21.11)
+- **Pack format:** 121 (Minecraft 26.3)
 - **Namespace:** `mythcraft` (custom), `minecraft` (vanilla hooks only)
-- **Linter:** SpyglassMC, configured via `.spyglassrc.json` for game version 1.21.11
+- **Linter:** SpyglassMC, configured via `.spyglassrc.json` for game version 26.3
 
 ## Architecture
 
@@ -133,7 +133,7 @@ The tick loop (`tick.mcfunction`) handles: player rekit on death, spell cooldown
 
 ## Conventions
 
-### SNBT Format (1.21.11 / Format 94)
+### SNBT and JSON Format (26.3 / Format 121)
 - Text components use SNBT objects, not JSON strings: `{text:"Hello",color:"red"}` not `{"text":"Hello","color":"red"}`
 - No `levels:` wrapper on enchantments: `enchantments={"minecraft:sharpness":5}`
 - Attribute names without `generic.` prefix: `minecraft:max_health`, `minecraft:movement_speed`
@@ -141,6 +141,10 @@ The tick loop (`tick.mcfunction`) handles: player rekit on death, spell cooldown
 - `custom_name` instead of `item_name`; no wrapping quotes on text component values
 - `tooltip_display={hidden_components:[...]}` instead of `show_in_tooltip` or `hide_additional_tooltip`
 - `consumable` component for food effects (not `food.effects`)
+- Loot conditions use `type` (not `condition`); a condition field takes one condition object, so use `minecraft:all_of` instead of a list
+- Entity predicate fields are prefixed: `minecraft:nbt`, `minecraft:flags`, `minecraft:effects`, `minecraft:equipment`
+- Loot/item modifier functions use `type` (not `function`) and a single `condition`; an item modifier file is one object, so several modifiers go in `minecraft:sequence` (`functions: [...]`). This also applies to inline modifiers: `item modify ... {type:"minecraft:set_components",...}`
+- Score number providers have no `scale` field
 
 ### File Naming
 - City functions use generic IDs: `city1`, `city2`, ..., `city7`
