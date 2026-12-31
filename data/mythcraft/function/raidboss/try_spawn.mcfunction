@@ -37,21 +37,7 @@ execute if score _eligibleCount mathCounter matches 0 if entity @a[tag=debugMode
 execute if score _eligibleCount mathCounter matches 0 run return 0
 
 # Pick random location from eligible list
-execute store result score _locIndex mathCounter run random value 0..99
-scoreboard players operation _locIndex mathCounter %= _eligibleCount mathCounter
-
-# Select the chosen location's data
-execute if score _locIndex mathCounter matches 0 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[0]
-execute if score _locIndex mathCounter matches 1 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[1]
-execute if score _locIndex mathCounter matches 2 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[2]
-execute if score _locIndex mathCounter matches 3 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[3]
-execute if score _locIndex mathCounter matches 4 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[4]
-execute if score _locIndex mathCounter matches 5 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[5]
-execute if score _locIndex mathCounter matches 6 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[6]
-execute if score _locIndex mathCounter matches 7 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[7]
-execute if score _locIndex mathCounter matches 8 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[8]
-execute if score _locIndex mathCounter matches 9 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[9]
-execute if score _locIndex mathCounter matches 10 run data modify storage mythcraft:temp chosen set from storage mythcraft:temp eligibleLocations[10]
+function mythcraft:random/pick {list:"eligibleLocations",dest:"mythcraft:temp chosen"}
 
 # Store location name for runtime
 data modify storage mythcraft:raidboss cityName set from storage mythcraft:temp chosen.name

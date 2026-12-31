@@ -8,13 +8,7 @@ data modify storage mythcraft:raidboss cityDisplayName set from storage mythcraf
 # Copy raid boss pool to temp and pick random boss type
 $data modify storage mythcraft:temp raidBossPool set from storage mythcraft:config $(configPath).raidBossPool
 
-execute store result score _poolSize mathCounter run data get storage mythcraft:temp raidBossPool
-execute store result score _poolIndex mathCounter run random value 0..99
-scoreboard players operation _poolIndex mathCounter %= _poolSize mathCounter
-execute if score _poolIndex mathCounter matches 0 run data modify storage mythcraft:temp bossType set from storage mythcraft:temp raidBossPool[0]
-execute if score _poolIndex mathCounter matches 1 run data modify storage mythcraft:temp bossType set from storage mythcraft:temp raidBossPool[1]
-execute if score _poolIndex mathCounter matches 2 run data modify storage mythcraft:temp bossType set from storage mythcraft:temp raidBossPool[2]
-execute if score _poolIndex mathCounter matches 3 run data modify storage mythcraft:temp bossType set from storage mythcraft:temp raidBossPool[3]
+function mythcraft:random/pick {list:"raidBossPool",dest:"mythcraft:temp bossType"}
 
 # Store boss type for runtime
 data modify storage mythcraft:raidboss bossType set from storage mythcraft:temp bossType
