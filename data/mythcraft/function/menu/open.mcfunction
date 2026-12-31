@@ -73,6 +73,15 @@ data modify storage mythcraft:temp city5 set from storage mythcraft:config citie
 data modify storage mythcraft:temp city6 set from storage mythcraft:config cities.City6.name
 data modify storage mythcraft:temp city7 set from storage mythcraft:config cities.City7.name
 
+# City button tooltips: owner, VP value and rewards
+function mythcraft:menu/helpers/city_tooltip {n:1}
+function mythcraft:menu/helpers/city_tooltip {n:2}
+function mythcraft:menu/helpers/city_tooltip {n:3}
+function mythcraft:menu/helpers/city_tooltip {n:4}
+function mythcraft:menu/helpers/city_tooltip {n:5}
+function mythcraft:menu/helpers/city_tooltip {n:6}
+function mythcraft:menu/helpers/city_tooltip {n:7}
+
 # Get skill location names for teleport button labels
 data modify storage mythcraft:temp skillAtk set from storage mythcraft:config skillLocations.Attack.name
 data modify storage mythcraft:temp skillDef set from storage mythcraft:config skillLocations.Defense.name

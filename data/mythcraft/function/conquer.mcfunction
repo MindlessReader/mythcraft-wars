@@ -8,7 +8,14 @@ $execute as @a[team=$(teamName)] run function mythcraft:rewards/grant_city_rewar
 scoreboard players add #latest captureSeq 1
 $scoreboard players operation $(cityId) captureSeq = #latest captureSeq
 $scoreboard players operation @a[team=$(teamName)] rewardSeq = #latest captureSeq
+# tell the capturing team what the city gives; tell the other team which buffs they lost
+$function mythcraft:rewards/city_reward_text {cityId:$(cityId)}
+$data modify storage mythcraft:temp _capTeam set value "$(teamName)"
+$data modify storage mythcraft:temp _capCity set value "$(cityDisplayName)"
+execute unless data storage mythcraft:temp {cityRewardText:"None"} run function mythcraft:rewards/announce_capture with storage mythcraft:temp
+function mythcraft:rewards/snapshot_buffs
 function mythcraft:rewards/update_city_buffs
+function mythcraft:rewards/report_lost_buffs
 
 # if current quest is to capture this city and is active, set current quest winner to this team and call quest end
 $execute if score QuestTracker questWinner matches 0 if score QuestTracker questLocation = $(cityId) locationId run function mythcraft:quests/conquerquestattackreward {cityName:$(cityId), teamId:$(teamId), teamName:$(teamName)}
