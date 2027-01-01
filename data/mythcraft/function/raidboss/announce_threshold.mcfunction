@@ -12,7 +12,7 @@ execute if data storage mythcraft:temp {percent:"25%"} run data modify storage m
 
 # Rewards for the player whose hit crossed the threshold (on_hit). When other damage crossed it (poll), the reward
 # is kept for the next player to hit the boss (raidBossPending, paid out by on_hit / on_kill)
-execute if entity @s[type=player] run function mythcraft:raidboss/threshold_rewards
+execute if entity @s[type=player,tag=mwTeam] run function mythcraft:raidboss/threshold_rewards
 execute unless entity @s[type=player] run scoreboard players add RaidBoss raidBossPending 1
 
 # Resolve last-hit team display info

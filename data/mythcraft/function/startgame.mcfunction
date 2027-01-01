@@ -28,8 +28,8 @@ scoreboard players set QuestTracker gameRunning 1
 execute store result score QuestTracker victoryPointQuestsRemaining run data get storage mythcraft:config game.vpQuestCount
 execute store result score QuestTracker questsRemaining run data get storage mythcraft:config game.questCount
 
-title @a title {bold:true,color:"yellow",text:"Game Start"}
-title @a subtitle {color:"light_purple",text:"Mythcraft Wars"}
+title @a[tag=mwAudience] title {bold:true,color:"yellow",text:"Game Start"}
+title @a[tag=mwAudience] subtitle {color:"light_purple",text:"Mythcraft Wars"}
 
 # Initialize pre-game countdown timer from config (BEFORE announcements so scores are available)
 execute store result score QuestTracker questTimer run data get storage mythcraft:config game.preGameDuration
@@ -41,9 +41,9 @@ schedule function mythcraft:quests/timer 1s
 function mythcraft:quests/nextquest_actionbar
 
 # Announce with dynamic timer
-execute if score QuestTracker questTimerSec matches 10.. run tellraw @a [{bold:false,color:"light_purple",text:"Mythcraft Wars Start!\nQuests begin in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
-execute if score QuestTracker questTimerSec matches ..9 run tellraw @a [{bold:false,color:"light_purple",text:"Mythcraft Wars Start!\nQuests begin in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":0"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
-execute as @a at @s run playsound ui.toast.challenge_complete master @s ~ ~ ~
+execute if score QuestTracker questTimerSec matches 10.. run tellraw @a[tag=mwAudience] [{bold:false,color:"light_purple",text:"Mythcraft Wars Start!\nQuests begin in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
+execute if score QuestTracker questTimerSec matches ..9 run tellraw @a[tag=mwAudience] [{bold:false,color:"light_purple",text:"Mythcraft Wars Start!\nQuests begin in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":0"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
+execute as @a[tag=mwAudience] at @s run playsound ui.toast.challenge_complete master @s ~ ~ ~
 execute if entity @a[tag=debugMode] run say [DEBUG] Game started
 
 # Schedule first quest start from config

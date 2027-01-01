@@ -16,13 +16,13 @@ scoreboard players operation QuestTracker questTimerSec %= C_60 mathCounter
 schedule function mythcraft:quests/timer 1s
 function mythcraft:endgame_actionbar
 
-title @a title {bold:true,color:"light_purple",text:"☠ Endgame ☠"}
-title @a subtitle [{text:"GRACE PERIOD ABOLISHED",color:"dark_red"}]
+title @a[tag=mwAudience] title {bold:true,color:"light_purple",text:"☠ Endgame ☠"}
+title @a[tag=mwAudience] subtitle [{text:"GRACE PERIOD ABOLISHED",color:"dark_red"}]
 
 # Announce with dynamic timer
-execute if score QuestTracker questTimerSec matches 10.. run tellraw @a [{bold:true,color:"yellow",text:"Endgame has begun! The game will end in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
-execute if score QuestTracker questTimerSec matches ..9 run tellraw @a [{bold:true,color:"yellow",text:"Endgame has begun! The game will end in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":0"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
-tellraw @a [{text:"GRACE PERIOD ABOLISHED: Troops can be killed immediately after a city has been conquered.",color:"dark_red"}]
+execute if score QuestTracker questTimerSec matches 10.. run tellraw @a[tag=mwAudience] [{bold:true,color:"yellow",text:"Endgame has begun! The game will end in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
+execute if score QuestTracker questTimerSec matches ..9 run tellraw @a[tag=mwAudience] [{bold:true,color:"yellow",text:"Endgame has begun! The game will end in "},{score:{name:"QuestTracker",objective:"questTimerMin"}},{text:":0"},{score:{name:"QuestTracker",objective:"questTimerSec"}},{text:"."}]
+tellraw @a[tag=mwAudience] [{text:"GRACE PERIOD ABOLISHED: Troops can be killed immediately after a city has been conquered.",color:"dark_red"}]
 
 scoreboard players set QuestTracker endGame 1
 execute if entity @a[tag=debugMode] run say [DEBUG] Endgame started

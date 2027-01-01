@@ -57,20 +57,20 @@ scoreboard players operation QuestTracker questTimerSec %= C_60 mathCounter
 schedule function mythcraft:quests/timer 1s
 
 # announce and call relevant announcement function for detailed description
-tellraw @a {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
-tellraw @a [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:"\nReward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
+tellraw @a[tag=mwAudience] {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
+tellraw @a[tag=mwAudience] [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:"\nReward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
 execute if score QuestTracker questType matches 1 run function mythcraft:quests/announce/conquerquest
 execute if score QuestTracker questType matches 2 run function mythcraft:quests/announce/killquest
-tellraw @a {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
+tellraw @a[tag=mwAudience] {bold:true,color:"#DDA0DD",text:"~~~~~~~~~~"}
 function mythcraft:debug/quest_start with storage mythcraft:quest
 
-title @a title {bold:true,color:"#FFD700",text:"New Quest"}
-title @a subtitle [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:" / Reward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
+title @a[tag=mwAudience] title {bold:true,color:"#FFD700",text:"New Quest"}
+title @a[tag=mwAudience] subtitle [{nbt:"typeText",storage:"mythcraft:quest",interpret:true},": ",{color:"red",nbt:"locationText",storage:"mythcraft:quest",interpret:true},{text:" / Reward: "},{bold:true,color:"light_purple",nbt:"rewardText",storage:"mythcraft:quest",interpret:true}]
 
 # start actionbar loop
 function mythcraft:quests/actionbar
 
-execute as @a at @s run playsound block.note_block.chime master @s ~ ~ ~
+execute as @a[tag=mwAudience] at @s run playsound block.note_block.chime master @s ~ ~ ~
 
 # Schedule end of quest from config
 data modify storage mythcraft:temp duration set from storage mythcraft:config game.questDuration

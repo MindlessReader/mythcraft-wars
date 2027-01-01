@@ -65,7 +65,7 @@ data modify storage mythcraft:temp team1Color set from storage mythcraft:config 
 data modify storage mythcraft:temp team2Name set from storage mythcraft:config teams.Team2.name
 data modify storage mythcraft:temp team2Color set from storage mythcraft:config teams.Team2.color
 function mythcraft:setup/bossbar with storage mythcraft:temp
-bossbar set mythcraft:victorypointsbar players @a
+bossbar set mythcraft:victorypointsbar players @a[tag=mwAudience]
 # statistics scoreboards
 scoreboard objectives add totalGameDeaths deathCount
 scoreboard objectives add totalGameKills totalKillCount

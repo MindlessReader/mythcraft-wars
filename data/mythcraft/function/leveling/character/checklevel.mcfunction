@@ -1,4 +1,6 @@
 # Check if character XP has reached a new level threshold
+# level-ups change gear and attributes: never for players who aren't on Team1/Team2
+execute unless entity @s[tag=mwTeam] run return 0
 scoreboard players operation @s _prevCharLevel = @s characterLevel
 
 execute if score @s characterLevel matches ..1 if score @s characterXP >= CharLvl2 characterXPThresholds run scoreboard players set @s characterLevel 2

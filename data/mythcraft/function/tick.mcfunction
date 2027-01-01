@@ -1,7 +1,19 @@
-execute as @e[type=player,scores={needsRekit=1}] run function mythcraft:rekit
+# Shared-server safety: the game only touches players who opted in by joining Team1/Team2 (mwTeam), plus
+# admins for announcements (mwAudience); kits, the troop XP bar and orb removal only while a game runs
+tag @a remove mwTeam
+tag @a[team=Team1] add mwTeam
+tag @a[team=Team2] add mwTeam
+tag @a remove mwAudience
+tag @a[tag=mwTeam] add mwAudience
+tag @a[tag=admin] add mwAudience
+
+# deaths outside a game (or off the teams) never rekit
+execute unless score QuestTracker gameRunning matches 1 run scoreboard players reset @a[scores={needsRekit=1..}] needsRekit
+scoreboard players reset @a[tag=!mwTeam,scores={needsRekit=1..}] needsRekit
+execute as @e[type=player,tag=mwTeam,scores={needsRekit=1}] run function mythcraft:rekit
 
 # victory points bar for everyone online, including players who joined since the last update
-bossbar set mythcraft:victorypointsbar players @a
+bossbar set mythcraft:victorypointsbar players @a[tag=mwAudience]
 
 # city rewards for team members who missed a capture (offline, or not on the team yet)
 execute if score QuestTracker gameRunning matches 1 as @a[team=Team1] unless score @s rewardSeq = #latest captureSeq run function mythcraft:rewards/catch_up
@@ -9,7 +21,8 @@ execute if score QuestTracker gameRunning matches 1 as @a[team=Team2] unless sco
 
 # class selection trigger
 scoreboard players enable @a selectClass
-execute as @a[scores={selectClass=1..3}] run function mythcraft:selectclass
+execute as @a[tag=mwTeam,scores={selectClass=1..3}] run function mythcraft:selectclass
+execute as @a[tag=!mwTeam,scores={selectClass=1..3}] run function mythcraft:selectclass_denied
 
 # unique id per player (fireball kill credit)
 execute as @a unless score @s playerId matches 1.. run function mythcraft:spells/assign_player_id
@@ -105,8 +118,8 @@ execute as @e[type=marker,tag=mortarTracker] at @s run function mythcraft:mortar
 execute as @e[type=marker,tag=mortarField] at @s run function mythcraft:mortar/field_tick
 
 # troop indicator — show nearby city troop count on XP bar; kill XP orbs to prevent interference
-kill @e[type=experience_orb]
-execute as @a at @s run function mythcraft:troop_indicator/update
+execute if score QuestTracker gameRunning matches 1 as @a[tag=mwTeam] at @s run kill @e[type=experience_orb,distance=..12]
+execute if score QuestTracker gameRunning matches 1 as @a[tag=mwTeam] at @s run function mythcraft:troop_indicator/update
 
 # activate mobs near players (every 5 ticks is indistinguishable in play)
 scoreboard players add #activateTick mathCounter 1

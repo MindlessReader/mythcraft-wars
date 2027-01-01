@@ -156,3 +156,7 @@ The tick loop (`tick.mcfunction`) handles: player rekit on death, spell cooldown
 - Skill location functions use generic names: `attack`, `defense`, `magic`, `special`
 - Scoreboard objectives use camelCase with generic names: `levelAttack`, `xpDefense`
 - Team internal names: `Team1`, `Team2` (display names from config)
+
+## Shared-server safety
+
+The pack can run on a survival server. It only touches players who joined Team1/Team2 (tick tags them `mwTeam`; `mwAudience` = mwTeam + admins): kits on death (`needsRekit` is reset for everyone else and outside a game), the troop-count XP bar and XP orb removal (both only while `QuestTracker gameRunning` is 1), class selection (`selectclass_denied` for others; choosing a class rekits = clears the inventory), player-kill XP, level-ups (`leveling/character/checklevel` returns for non-team players) and raid boss threshold rewards. Titles, chat announcements, announcement sounds and the VP bar go to `@a[tag=mwAudience]`. Keep new player-facing code behind these tags. Test: test_survival.py (a player off the teams through a game).

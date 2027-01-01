@@ -61,15 +61,15 @@ execute if data storage mythcraft:config {rewards:{raidBossPool:["nourishing_bre
 data modify storage mythcraft:raidboss rewardText set from storage mythcraft:temp raidBossRewardsList
 
 # Announce spawn (before entity spawn — gets players moving to load the chunks)
-tellraw @a [{bold:true,color:"dark_purple",text:"=== RAID BOSS SPAWNED ==="}]
-tellraw @a [{nbt:"bossDisplayName",storage:"mythcraft:raidboss",color:"dark_purple",bold:true,interpret:true},{text:" has appeared at ",color:"white"},{nbt:"cityDisplayName",storage:"mythcraft:raidboss",color:"red",interpret:true},{text:"!",color:"white"}]
-tellraw @a [{text:"Rewards:",color:"gold"}]
+tellraw @a[tag=mwAudience] [{bold:true,color:"dark_purple",text:"=== RAID BOSS SPAWNED ==="}]
+tellraw @a[tag=mwAudience] [{nbt:"bossDisplayName",storage:"mythcraft:raidboss",color:"dark_purple",bold:true,interpret:true},{text:" has appeared at ",color:"white"},{nbt:"cityDisplayName",storage:"mythcraft:raidboss",color:"red",interpret:true},{text:"!",color:"white"}]
+tellraw @a[tag=mwAudience] [{text:"Rewards:",color:"gold"}]
 function mythcraft:raidboss/helpers/display_rewards
-tellraw @a [{bold:true,color:"dark_purple",text:"========================"}]
+tellraw @a[tag=mwAudience] [{bold:true,color:"dark_purple",text:"========================"}]
 
-title @a title [{bold:true,color:"dark_purple",text:"RAID BOSS"}]
-title @a subtitle [{nbt:"bossDisplayName",storage:"mythcraft:raidboss",interpret:true},{text:" at ",color:"white"},{nbt:"cityDisplayName",storage:"mythcraft:raidboss",color:"red",interpret:true}]
-execute as @a at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 1.0 0.8
+title @a[tag=mwAudience] title [{bold:true,color:"dark_purple",text:"RAID BOSS"}]
+title @a[tag=mwAudience] subtitle [{nbt:"bossDisplayName",storage:"mythcraft:raidboss",interpret:true},{text:" at ",color:"white"},{nbt:"cityDisplayName",storage:"mythcraft:raidboss",color:"red",interpret:true}]
+execute as @a[tag=mwAudience] at @s run playsound minecraft:entity.wither.spawn master @s ~ ~ ~ 1.0 0.8
 
 data modify storage mythcraft:temp debugBossType set from storage mythcraft:raidboss bossType
 data modify storage mythcraft:temp debugLocation set from storage mythcraft:temp cityDisplayName
