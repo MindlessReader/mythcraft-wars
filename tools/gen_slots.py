@@ -74,11 +74,17 @@ lines += ["", "# Reschedule only if at least one city still has active grace",
 fn("respawn/grace_tick", ["Decrement grace period timers (1s scheduled loop); stops when no city has grace left"], lines)
 
 # ---- respawn pass / master spawn ------------------------------------------------------------
-lines = [active(c) + "function mythcraft:respawn/sync_city {cityName:%s, cityId:%s}" % (c, c) for c in CITIES]
+lines = ["# No game running: never spawn troops (the pack may run on a survival server), and remove troops left from an",
+         "# earlier game as their chunks load (a kill command can't reach unloaded chunks)",
+         "execute unless score QuestTracker gameRunning matches 1 run kill @e[type=!marker,tag=cityTroop]",
+         "execute unless score QuestTracker gameRunning matches 1 run return run schedule function mythcraft:respawn/respawn_pass 5s",
+         ""]
+lines += [active(c) + "function mythcraft:respawn/sync_city {cityName:%s, cityId:%s}" % (c, c) for c in CITIES]
 lines += ["function mythcraft:respawn/sync_skill {locationName:%s, locationId:%s}" % (s, s) for s, _ in SKILLS]
 lines += ["", "schedule function mythcraft:respawn/respawn_pass 5s"]
 fn("respawn/respawn_pass", ["Periodic entity sync: spawn/kill troops to match counts, every 5 seconds",
-                            "Each slot is only synced when its markers are loaded (sync_city/sync_skill check the counts)"], lines)
+                            "Each slot is only synced when its markers are loaded (sync_city/sync_skill check the counts)",
+                            "Only during a game; otherwise it removes leftover troops"], lines)
 
 lines = ['data modify storage mythcraft:temp teamId set value 0', 'data modify storage mythcraft:temp teamName set value "Unaligned"']
 lines += [active(c) + "function mythcraft:respawn/masterspawn_slot {c:%s}" % c for c in CITIES]
