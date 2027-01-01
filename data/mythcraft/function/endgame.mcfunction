@@ -21,33 +21,7 @@ execute if score RaidBoss raidBossState matches 1 run scoreboard players set Rai
 data modify storage mythcraft:raidboss spawnPending set value 0b
 
 # Calculate victory points from config vpValues
-data modify storage mythcraft:temp cityId set value "City1"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City1.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City2"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City2.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City3"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City3.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City4"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City4.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City5"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City5.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City6"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City6.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
-
-data modify storage mythcraft:temp cityId set value "City7"
-data modify storage mythcraft:temp vpValue set from storage mythcraft:config cities.City7.vpValue
-function mythcraft:endgame_addvp with storage mythcraft:temp
+function mythcraft:endgame_addvp_all
 
 # Tiebreak: set flag before incrementing VP so announce function can detect it
 data modify storage mythcraft:temp tiebreakApplied set value 0

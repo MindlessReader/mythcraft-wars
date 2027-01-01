@@ -2,21 +2,18 @@
 # Params: $(locationName), $(locationId)
 # Skips if chunks aren't loaded (marker count != cap)
 
-# Load validation — check regular marker count matches troopCap (skip if troopCap is 0)
-$execute store result score _regularMarkers mathCounter if entity @e[type=marker,tag=spawnmarker_regular,tag=$(locationName)]
-$execute if score $(locationName) troopCap matches 1.. unless score _regularMarkers mathCounter = $(locationName) troopCap if entity @a[tag=debugMode] run say [DEBUG] Sync $(locationName): skipped — regular markers != troopCap
-$execute if score $(locationName) troopCap matches 1.. unless score _regularMarkers mathCounter = $(locationName) troopCap run return 0
-
-# Load validation — check boss marker count matches bossCap (skip if bossCap is 0)
-$execute store result score _bossMarkers mathCounter if entity @e[type=marker,tag=spawnmarker_boss,tag=$(locationName)]
-$execute if score $(locationName) bossCap matches 1.. unless score _bossMarkers mathCounter = $(locationName) bossCap if entity @a[tag=debugMode] run say [DEBUG] Sync $(locationName): skipped — boss markers != bossCap
-$execute if score $(locationName) bossCap matches 1.. unless score _bossMarkers mathCounter = $(locationName) bossCap run return 0
+# Marker tag of the location in this slot, and load validation (marker counts must match the caps)
+$data modify storage mythcraft:temp markerArgs set value {cityName:"$(locationName)"}
+$data modify storage mythcraft:temp markerArgs.markerTag set from storage mythcraft:config slotTags.$(locationName)
+execute store result score _markersOk mathCounter run function mythcraft:respawn/check_markers with storage mythcraft:temp markerArgs
+execute if score _markersOk mathCounter matches 0 run return 0
 
 # Set up temp for spawning
 $data modify storage mythcraft:temp cityName set value "$(locationName)"
 $data modify storage mythcraft:temp cityId set value "$(locationId)"
 data modify storage mythcraft:temp teamName set value "Unaligned"
 $data modify storage mythcraft:temp cityDisplayName set from storage mythcraft:config skillLocations.$(locationId).name
+$data modify storage mythcraft:temp markerTag set from storage mythcraft:config slotTags.$(locationName)
 
 # --- Regular troop sync ---
 $execute store result score _actualRegular mathCounter if entity @e[type=!marker,tag=cityTroop,tag=regularTroop,tag=$(locationName)]

@@ -22,6 +22,17 @@ execute unless data storage mythcraft:config game.gracePeriodDuration run data m
 # initialize XP threshold config if missing (for worlds created before configurable XP thresholds)
 execute unless data storage mythcraft:config xp run function mythcraft:config/init_xp
 
+# location library (worlds from before locations: one location per existing slot) and active city slots
+scoreboard objectives add cityActive dummy
+scoreboard objectives add markerSlot dummy
+scoreboard objectives add markerVer dummy
+execute unless score #markerVer markerVer matches -2147483648.. run scoreboard players set #markerVer markerVer 0
+scoreboard players add #markerVer markerVer 1
+execute unless data storage mythcraft:config locations run function mythcraft:locations/migrate
+execute unless data storage mythcraft:config nextLocationNum run data modify storage mythcraft:config nextLocationNum set value 1
+function mythcraft:locations/refresh
+function mythcraft:config/city_pads
+
 # initialize display name lookups (runs every load)
 function mythcraft:rewards/init_names
 function mythcraft:raidboss/init_names
@@ -79,21 +90,9 @@ scoreboard objectives add bossCountLastChecked dummy
 scoreboard objectives add regenActive dummy
 
 # set city IDs
-scoreboard players set City1 locationId 1
-scoreboard players set City2 locationId 2
-scoreboard players set City3 locationId 3
-scoreboard players set City4 locationId 4
-scoreboard players set City5 locationId 5
-scoreboard players set City6 locationId 6
-scoreboard players set City7 locationId 7
+function mythcraft:locations/init_ids
 # set city ownership
-execute unless score City1 cityOwnership matches -2147483648.. run scoreboard players set City1 cityOwnership 0
-execute unless score City2 cityOwnership matches -2147483648.. run scoreboard players set City2 cityOwnership 0
-execute unless score City3 cityOwnership matches -2147483648.. run scoreboard players set City3 cityOwnership 0
-execute unless score City4 cityOwnership matches -2147483648.. run scoreboard players set City4 cityOwnership 0
-execute unless score City5 cityOwnership matches -2147483648.. run scoreboard players set City5 cityOwnership 0
-execute unless score City6 cityOwnership matches -2147483648.. run scoreboard players set City6 cityOwnership 0
-execute unless score City7 cityOwnership matches -2147483648.. run scoreboard players set City7 cityOwnership 0
+function mythcraft:locations/init_slot_scores
 # (cityConquerProgress/cityConquerValue no longer used — dynamic troop system uses troopCount/bossCount)
 
 # add team xp and levels
@@ -111,10 +110,7 @@ scoreboard objectives add xpThresholds dummy
 function mythcraft:config/sync_xp
 
 # set location IDs
-scoreboard players set Attack locationId 8
-scoreboard players set Defense locationId 9
-scoreboard players set Magic locationId 10
-scoreboard players set Special locationId 11
+
 
 # reset all skill levels and xp (includes offline players)
 
@@ -313,13 +309,7 @@ scoreboard objectives modify display numberformat blank
 
 # Sidebar display names are set dynamically from config
 scoreboard players reset * display
-function mythcraft:setup/sidebar_city {cityId:City1, displayScore:-2}
-function mythcraft:setup/sidebar_city {cityId:City2, displayScore:-3}
-function mythcraft:setup/sidebar_city {cityId:City3, displayScore:-4}
-function mythcraft:setup/sidebar_city {cityId:City4, displayScore:-5}
-function mythcraft:setup/sidebar_city {cityId:City5, displayScore:-6}
-function mythcraft:setup/sidebar_city {cityId:City6, displayScore:-7}
-function mythcraft:setup/sidebar_city {cityId:City7, displayScore:-8}
+function mythcraft:setup/sidebar_rebuild
 
 # Start respawn/regen loops (run always, not just during game)
 schedule clear mythcraft:respawn/respawn_pass
@@ -329,13 +319,7 @@ schedule clear mythcraft:respawn/regen_skill_tick
 schedule clear mythcraft:respawn/grace_tick
 
 # Restart grace tick loop if any timers are active (handles reload mid-grace)
-execute if score City1 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City2 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City3 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City4 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City5 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City6 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
-execute if score City7 graceTimer matches 1.. run schedule function mythcraft:respawn/grace_tick 1s
+# (locations/init_slot_scores restarts grace_tick when a city still has grace time left)
 
 execute unless score City1 troopCount matches -2147483648.. run function mythcraft:respawn/init_counts
 function mythcraft:respawn/respawn_pass

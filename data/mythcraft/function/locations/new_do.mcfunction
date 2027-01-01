@@ -1,0 +1,3 @@
+# Params: $(n)
+$data modify storage mythcraft:config locations append value {id:"loc_$(n)",slot:"",slotNum:0,data:{name:"New Location $(n)",vpValue:1,troopCap:0,bossCap:0,regularPool:["pillager","vindicator","zombie","skeleton","witch"],bossPool:["bosszombie","bossskeleton","bosswitch","blaze","breeze","illusioner"],rewardPool:[],raidBossPool:[],teleport:{x:0,y:64,z:0,yaw:0,pitch:0}}}
+$tellraw @s [{text:"[Mythcraft Wars] Created ",color:"green"},{text:"New Location $(n)",color:"yellow"},{text:" (marker tag loc_$(n)). Put it in a slot, then rename it, set its teleport and place its markers with that slot's Set Marker egg.",color:"green"}]

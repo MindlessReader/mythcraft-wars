@@ -19,28 +19,13 @@ execute unless entity @e[tag=_nearestMarker] run return 0
 data modify storage mythcraft:admin markerLocation set value ""
 data modify storage mythcraft:admin locationDisplayName set value ""
 
-execute if entity @e[tag=_nearestMarker,tag=City1] run data modify storage mythcraft:admin markerLocation set value "City1"
-execute if entity @e[tag=_nearestMarker,tag=City1] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City1.name
-execute if entity @e[tag=_nearestMarker,tag=City2] run data modify storage mythcraft:admin markerLocation set value "City2"
-execute if entity @e[tag=_nearestMarker,tag=City2] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City2.name
-execute if entity @e[tag=_nearestMarker,tag=City3] run data modify storage mythcraft:admin markerLocation set value "City3"
-execute if entity @e[tag=_nearestMarker,tag=City3] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City3.name
-execute if entity @e[tag=_nearestMarker,tag=City4] run data modify storage mythcraft:admin markerLocation set value "City4"
-execute if entity @e[tag=_nearestMarker,tag=City4] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City4.name
-execute if entity @e[tag=_nearestMarker,tag=City5] run data modify storage mythcraft:admin markerLocation set value "City5"
-execute if entity @e[tag=_nearestMarker,tag=City5] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City5.name
-execute if entity @e[tag=_nearestMarker,tag=City6] run data modify storage mythcraft:admin markerLocation set value "City6"
-execute if entity @e[tag=_nearestMarker,tag=City6] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City6.name
-execute if entity @e[tag=_nearestMarker,tag=City7] run data modify storage mythcraft:admin markerLocation set value "City7"
-execute if entity @e[tag=_nearestMarker,tag=City7] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config cities.City7.name
-execute if entity @e[tag=_nearestMarker,tag=Attack] run data modify storage mythcraft:admin markerLocation set value "Attack"
-execute if entity @e[tag=_nearestMarker,tag=Attack] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config skillLocations.Attack.name
-execute if entity @e[tag=_nearestMarker,tag=Defense] run data modify storage mythcraft:admin markerLocation set value "Defense"
-execute if entity @e[tag=_nearestMarker,tag=Defense] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config skillLocations.Defense.name
-execute if entity @e[tag=_nearestMarker,tag=Magic] run data modify storage mythcraft:admin markerLocation set value "Magic"
-execute if entity @e[tag=_nearestMarker,tag=Magic] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config skillLocations.Magic.name
-execute if entity @e[tag=_nearestMarker,tag=Special] run data modify storage mythcraft:admin markerLocation set value "Special"
-execute if entity @e[tag=_nearestMarker,tag=Special] run data modify storage mythcraft:admin locationDisplayName set from storage mythcraft:config skillLocations.Special.name
+execute as @e[tag=_nearestMarker,limit=1] run function mythcraft:locations/match_marker
+scoreboard players operation #slotNum mathCounter = #matchSlot mathCounter
+execute if score #matchSlot mathCounter matches 1.. run function mythcraft:locations/slot_info
+execute if score #matchSlot mathCounter matches 1.. run function mythcraft:admin/marker/set_location with storage mythcraft:temp slotInfo
+execute if score #matchSlot mathCounter matches 0 run tellraw @s {text:"[Admin] The nearest marker belongs to a location that isn't in a slot (see Config > Locations).",color:"red"}
+execute if score #matchSlot mathCounter matches 0 run tag @e[tag=_nearestMarker] remove _nearestMarker
+execute if score #matchSlot mathCounter matches 0 run return 0
 
 # Detect marker tier for info display
 data modify storage mythcraft:admin markerTier set value "unknown"

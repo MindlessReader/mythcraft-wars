@@ -14,14 +14,7 @@ data modify storage mythcraft:temp team2Color set from storage mythcraft:config 
 function mythcraft:setup/bossbar with storage mythcraft:temp
 
 # Reset and re-add sidebar entries (removes old names, adds current ones)
-scoreboard players reset * display
-function mythcraft:setup/sidebar_city {cityId:City1, displayScore:-2}
-function mythcraft:setup/sidebar_city {cityId:City2, displayScore:-3}
-function mythcraft:setup/sidebar_city {cityId:City3, displayScore:-4}
-function mythcraft:setup/sidebar_city {cityId:City4, displayScore:-5}
-function mythcraft:setup/sidebar_city {cityId:City5, displayScore:-6}
-function mythcraft:setup/sidebar_city {cityId:City6, displayScore:-7}
-function mythcraft:setup/sidebar_city {cityId:City7, displayScore:-8}
+function mythcraft:setup/sidebar_rebuild
 
 # Re-open config menu
 function mythcraft:config/open

@@ -64,30 +64,6 @@ execute if score QuestTracker questWinner matches 0 store result storage mythcra
 execute if score QuestTracker questWinner matches 0 if score QuestTracker questTimerSec matches 10.. run function mythcraft:menu/helpers/format_timer with storage mythcraft:temp
 execute if score QuestTracker questWinner matches 0 if score QuestTracker questTimerSec matches ..9 run function mythcraft:menu/helpers/format_timer_padded with storage mythcraft:temp
 
-# Get city names for teleport button labels
-data modify storage mythcraft:temp city1 set from storage mythcraft:config cities.City1.name
-data modify storage mythcraft:temp city2 set from storage mythcraft:config cities.City2.name
-data modify storage mythcraft:temp city3 set from storage mythcraft:config cities.City3.name
-data modify storage mythcraft:temp city4 set from storage mythcraft:config cities.City4.name
-data modify storage mythcraft:temp city5 set from storage mythcraft:config cities.City5.name
-data modify storage mythcraft:temp city6 set from storage mythcraft:config cities.City6.name
-data modify storage mythcraft:temp city7 set from storage mythcraft:config cities.City7.name
-
-# City button tooltips: owner, VP value and rewards
-function mythcraft:menu/helpers/city_tooltip {n:1}
-function mythcraft:menu/helpers/city_tooltip {n:2}
-function mythcraft:menu/helpers/city_tooltip {n:3}
-function mythcraft:menu/helpers/city_tooltip {n:4}
-function mythcraft:menu/helpers/city_tooltip {n:5}
-function mythcraft:menu/helpers/city_tooltip {n:6}
-function mythcraft:menu/helpers/city_tooltip {n:7}
-
-# Get skill location names for teleport button labels
-data modify storage mythcraft:temp skillAtk set from storage mythcraft:config skillLocations.Attack.name
-data modify storage mythcraft:temp skillDef set from storage mythcraft:config skillLocations.Defense.name
-data modify storage mythcraft:temp skillMag set from storage mythcraft:config skillLocations.Magic.name
-data modify storage mythcraft:temp skillSpc set from storage mythcraft:config skillLocations.Special.name
-
 # Resolve player name via helmet trick (set_name resolves selector server-side)
 # NOTE: If named helmets are ever added, the custom_name restore will need a different approach
 # (set_name with nbt/storage/interpret doesn't resolve; it stores the literal component definition)
@@ -133,14 +109,24 @@ execute if score RaidBoss raidBossState matches 2 run function mythcraft:menu/he
 execute if score RaidBoss raidBossState matches 2 run data modify storage mythcraft:temp raidBossRewardsHeader set value "\nRewards:\n"
 execute if score RaidBoss raidBossState matches 2 run data modify storage mythcraft:temp raidBossRewardsList set from storage mythcraft:raidboss rewardText
 
-# Join Team button: only when no game is running or the player isn't on a team yet (left out otherwise)
-data modify storage mythcraft:temp joinButton set value ""
-execute unless score QuestTracker gameRunning matches 1 run data modify storage mythcraft:temp joinButton set value ',{label:{text:"Join Team",color:"green"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 5"}}'
-execute unless entity @s[team=Team1] unless entity @s[team=Team2] run data modify storage mythcraft:temp joinButton set value ',{label:{text:"Join Team",color:"green"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 5"}}'
-
-# Admin Menu button: admins only, last button in the menu (left out otherwise)
-data modify storage mythcraft:temp adminButton set value ""
-execute if entity @s[tag=admin] run data modify storage mythcraft:temp adminButton set value ',{label:{text:"Admin Menu",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 4"}}'
+# Buttons: Change Class / Quest History, one per active city, a spacer after an odd number of cities
+# (so the skill locations start on their own row), the four skill locations, then Join Team and Admin Menu
+data modify storage mythcraft:temp menuActions set value [{label:{text:"Change Class",color:"gold"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 2"}},{label:{text:"Quest History",color:"light_purple"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 3"}}]
+function mythcraft:menu/helpers/city_buttons
+execute store result score #menuOdd mathCounter run data get storage mythcraft:config game.cityCount
+scoreboard players operation #menuOdd mathCounter %= C_2 mathCounter
+execute if score #menuOdd mathCounter matches 1 run data modify storage mythcraft:temp menuActions append value {label:{text:" "},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 1"}}
+function mythcraft:menu/helpers/skill_button {skill:"Attack",color:"red",id:101}
+function mythcraft:menu/helpers/skill_button {skill:"Defense",color:"blue",id:102}
+function mythcraft:menu/helpers/skill_button {skill:"Magic",color:"dark_purple",id:103}
+function mythcraft:menu/helpers/skill_button {skill:"Special",color:"aqua",id:104}
+# Join Team: only when no game is running or the player isn't on a team yet
+scoreboard players set #menuJoin mathCounter 0
+execute unless score QuestTracker gameRunning matches 1 run scoreboard players set #menuJoin mathCounter 1
+execute unless entity @s[team=Team1] unless entity @s[team=Team2] run scoreboard players set #menuJoin mathCounter 1
+execute if score #menuJoin mathCounter matches 1 run data modify storage mythcraft:temp menuActions append value {label:{text:"Join Team",color:"green"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 5"}}
+# Admin Menu: admins only, always the last button
+execute if entity @s[tag=admin] run data modify storage mythcraft:temp menuActions append value {label:{text:"Admin Menu",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger openMenu set 4"}}
 
 # Show the dialog
 function mythcraft:menu/show with storage mythcraft:temp

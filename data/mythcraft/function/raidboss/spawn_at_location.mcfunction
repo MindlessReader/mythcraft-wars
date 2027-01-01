@@ -3,6 +3,7 @@
 
 # Look up display name from config
 $data modify storage mythcraft:temp cityDisplayName set from storage mythcraft:config $(configPath).name
+$data modify storage mythcraft:raidboss markerTag set from storage mythcraft:config $(configPath).markerTag
 data modify storage mythcraft:raidboss cityDisplayName set from storage mythcraft:temp cityDisplayName
 
 # Copy raid boss pool to temp and pick random boss type

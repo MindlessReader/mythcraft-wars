@@ -12,22 +12,7 @@ execute if data storage mythcraft:raidboss {recentTransition:1b} run return 0
 
 # Build eligible location list (config-only: has raidBossPool[0])
 # Marker entities may not be loaded — spawning is deferred via spawn_loop if needed
-data modify storage mythcraft:temp eligibleLocations set value []
-
-# Cities
-execute if data storage mythcraft:config cities.City1.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City1",configPath:"cities.City1"}
-execute if data storage mythcraft:config cities.City2.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City2",configPath:"cities.City2"}
-execute if data storage mythcraft:config cities.City3.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City3",configPath:"cities.City3"}
-execute if data storage mythcraft:config cities.City4.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City4",configPath:"cities.City4"}
-execute if data storage mythcraft:config cities.City5.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City5",configPath:"cities.City5"}
-execute if data storage mythcraft:config cities.City6.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City6",configPath:"cities.City6"}
-execute if data storage mythcraft:config cities.City7.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"City7",configPath:"cities.City7"}
-
-# Skill locations
-execute if data storage mythcraft:config skillLocations.Attack.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"Attack",configPath:"skillLocations.Attack"}
-execute if data storage mythcraft:config skillLocations.Defense.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"Defense",configPath:"skillLocations.Defense"}
-execute if data storage mythcraft:config skillLocations.Magic.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"Magic",configPath:"skillLocations.Magic"}
-execute if data storage mythcraft:config skillLocations.Special.raidBossPool[0] run data modify storage mythcraft:temp eligibleLocations append value {name:"Special",configPath:"skillLocations.Special"}
+function mythcraft:raidboss/eligible_locations
 
 # Count eligible locations
 execute store result score _eligibleCount mathCounter run data get storage mythcraft:temp eligibleLocations

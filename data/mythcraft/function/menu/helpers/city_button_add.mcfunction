@@ -1,0 +1,2 @@
+# Params: $(n), $(name), $(owner), $(ownerColor), $(vp), $(rewards)
+$data modify storage mythcraft:temp menuActions append value {label:{text:"$(name)"},tooltip:["",{text:"Owner: "},{text:"$(owner)",color:"$(ownerColor)"},{text:"\nVictory points: $(vp)\nPerks: "},{text:"$(rewards)",color:"light_purple"},{text:"\n\nClick to teleport",color:"gray"}],width:150,action:{type:"minecraft:run_command",command:"trigger teleportLocation set $(n)"}}

@@ -44,7 +44,7 @@ execute as @a[scores={joinTeam=1..2}] run function mythcraft:menu/join_team
 
 # Teleport
 scoreboard players enable @a teleportLocation
-execute as @a[scores={teleportLocation=1..11}] run function mythcraft:menu/teleport
+execute as @a[scores={teleportLocation=1..}] run function mythcraft:menu/teleport
 
 # Admin menu
 execute as @a[tag=admin,scores={openMenu=4}] run function mythcraft:admin/open
@@ -121,7 +121,8 @@ execute as @e[type=vex,team=] run function mythcraft:troops/vex_team
 execute as @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest]
 
-# god mode: one-hit strength + bypass troop grace period (separate from debugMode to avoid log spam)
-execute as @a[tag=godMode] run effect give @s minecraft:strength infinite 100 true
-execute if entity @a[tag=godMode] as @e[tag=_gracePeriod] run data merge entity @s {Invulnerable:0b}
-execute if entity @a[tag=godMode] run tag @e[tag=_gracePeriod] remove _gracePeriod
+# god mode: one-hit strength + bypass troop grace period (separate from debugMode to avoid log spam).
+# Automated test runs set #godModeOff mathCounter to 1 so a god mode player joining can't change the results
+execute unless score #godModeOff mathCounter matches 1 as @a[tag=godMode] run effect give @s minecraft:strength infinite 100 true
+execute unless score #godModeOff mathCounter matches 1 if entity @a[tag=godMode] as @e[tag=_gracePeriod] run data merge entity @s {Invulnerable:0b}
+execute unless score #godModeOff mathCounter matches 1 if entity @a[tag=godMode] run tag @e[tag=_gracePeriod] remove _gracePeriod

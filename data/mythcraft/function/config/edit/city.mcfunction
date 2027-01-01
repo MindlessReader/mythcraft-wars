@@ -6,4 +6,5 @@ $data modify storage mythcraft:temp currentTroopCap set from storage mythcraft:c
 $data modify storage mythcraft:temp currentBossCap set from storage mythcraft:config cities.$(cityId).bossCap
 $data modify storage mythcraft:temp cityId set value "$(cityId)"
 $data modify storage mythcraft:temp cityNum set value "$(cityNum)"
+$data modify storage mythcraft:temp cityPad set from storage mythcraft:nav cityPads.$(cityId)
 function mythcraft:config/show/city with storage mythcraft:temp

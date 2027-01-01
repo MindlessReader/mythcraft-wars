@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:nbt": "{Tags:[\"City11\",\"bossTroop\"]}"
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "mythcraft:kill/city/city11_boss"
+  }
+}

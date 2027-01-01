@@ -2,15 +2,14 @@
 # Params: $(cityName), $(cityId)
 # Skips if city chunks aren't fully loaded (marker count != config cap)
 
-# Load validation — check regular marker count matches troopCap (skip check if troopCap is 0)
-$execute store result score _regularMarkers mathCounter if entity @e[type=marker,tag=spawnmarker_regular,tag=$(cityName)]
-$execute if score $(cityName) troopCap matches 1.. unless score _regularMarkers mathCounter = $(cityName) troopCap if entity @a[tag=debugMode] run say [DEBUG] Sync $(cityName): skipped — regular markers != troopCap
-$execute if score $(cityName) troopCap matches 1.. unless score _regularMarkers mathCounter = $(cityName) troopCap run return 0
+# Marker tag of the location in this slot (markers carry their location's tag, troops the slot id)
+$data modify storage mythcraft:temp markerArgs set value {cityName:"$(cityName)"}
+$data modify storage mythcraft:temp markerArgs.markerTag set from storage mythcraft:config slotTags.$(cityName)
+$data modify storage mythcraft:temp markerTag set from storage mythcraft:config slotTags.$(cityName)
 
-# Boss validation — only check if bossCap > 0
-$execute store result score _bossMarkers mathCounter if entity @e[type=marker,tag=spawnmarker_boss,tag=$(cityName)]
-$execute if score $(cityName) bossCap matches 1.. unless score _bossMarkers mathCounter = $(cityName) bossCap if entity @a[tag=debugMode] run say [DEBUG] Sync $(cityName): skipped — boss markers != bossCap
-$execute if score $(cityName) bossCap matches 1.. unless score _bossMarkers mathCounter = $(cityName) bossCap run return 0
+# Load validation: marker counts must match the caps (skipped when chunks aren't loaded)
+execute store result score _markersOk mathCounter run function mythcraft:respawn/check_markers with storage mythcraft:temp markerArgs
+execute if score _markersOk mathCounter matches 0 run return 0
 
 # Resolve team name from ownership
 $data modify storage mythcraft:temp cityName set value "$(cityName)"

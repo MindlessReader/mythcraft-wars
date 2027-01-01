@@ -5,6 +5,7 @@
 # Load regular pool from config into temp
 $data modify storage mythcraft:temp regularPool set from storage mythcraft:config cities.$(cityName).regularPool
 $data modify storage mythcraft:temp cityName set value "$(cityName)"
+$data modify storage mythcraft:temp markerTag set from storage mythcraft:config slotTags.$(cityName)
 $data modify storage mythcraft:temp teamName set value "$(teamName)"
 $data modify storage mythcraft:temp cityDisplayName set value "$(cityDisplayName)"
 

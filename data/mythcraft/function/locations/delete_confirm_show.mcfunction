@@ -1,0 +1,2 @@
+# Params: $(delName), $(delConfirm)
+$dialog show @s {type:"minecraft:multi_action",title:"Delete $(delName)?",pause:true,body:{type:"minecraft:plain_message",contents:{text:"This deletes the location's settings (name, troops, teleport, rewards). It can't be undone.",color:"red"}},columns:2,actions:[{label:{text:"Delete",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set $(delConfirm)"}},{label:{text:"Cancel"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 26"}}]}

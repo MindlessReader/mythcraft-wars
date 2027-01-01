@@ -16,8 +16,11 @@ execute store result score QuestTracker questType run function mythcraft:getrand
 execute if score QuestTracker questType matches 1 run data modify storage mythcraft:quest typeText set value "Conquer"
 execute if score QuestTracker questType matches 2 run data modify storage mythcraft:quest typeText set value "Kill"
 
-# If conquer, get city, 3-7 for cities (capitals excluded for fairness)
-execute if score QuestTracker questType matches 1 store result score QuestTracker questLocation run function mythcraft:getrandomnumber {max:5}
+# If conquer, get city 3..cityCount (capitals City1/City2 excluded for fairness)
+execute store result score #questMax mathCounter run data get storage mythcraft:config game.cityCount
+scoreboard players remove #questMax mathCounter 2
+execute store result storage mythcraft:temp questRandom.max int 1 run scoreboard players get #questMax mathCounter
+execute if score QuestTracker questType matches 1 store result score QuestTracker questLocation run function mythcraft:getrandomnumber with storage mythcraft:temp questRandom
 execute if score QuestTracker questType matches 1 run scoreboard players add QuestTracker questLocation 2
 
 # get current owner of city and set attacker and defender text
@@ -25,9 +28,9 @@ execute if score QuestTracker questType matches 1 store result storage mythcraft
 execute if score QuestTracker questType matches 1 run data modify storage mythcraft:getlocationowner locationPath set value "QuestTracker questLocationOwner"
 execute if score QuestTracker questType matches 1 run function mythcraft:lookup/cityownerbyid with storage mythcraft:getlocationowner
 
-# If kill, get leveling location, 8 = Attack, 9 = Defense, 10 = Magic, 11 = Special
+# If kill, get leveling location, 101 = Attack, 102 = Defense, 103 = Magic, 104 = Special
 execute if score QuestTracker questType matches 2 store result score QuestTracker questLocation run function mythcraft:getrandomnumber {max:4}
-execute if score QuestTracker questType matches 2 run scoreboard players add QuestTracker questLocation 7
+execute if score QuestTracker questType matches 2 run scoreboard players add QuestTracker questLocation 100
 
 # determine reward based on remaining victory point quests scheduled. victory point = 3, pool = 1
 execute store result storage mythcraft:params/getrandomnumber max int 1 run scoreboard players get QuestTracker questsRemaining

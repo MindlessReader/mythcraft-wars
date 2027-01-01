@@ -13,4 +13,5 @@ $execute if data storage mythcraft:config {cities:{$(cityId):{raidBossPool:["the
 
 $data modify storage mythcraft:temp cityId set value "$(cityId)"
 $data modify storage mythcraft:temp cityNum set value "$(cityNum)"
+$data modify storage mythcraft:temp cityPad set from storage mythcraft:nav cityPads.$(cityId)
 function mythcraft:config/show/city_raidboss with storage mythcraft:temp

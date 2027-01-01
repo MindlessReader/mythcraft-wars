@@ -1,6 +1,6 @@
 # Mythcraft Wars
 
-A Minecraft datapack for team-based PvP conquest. Two teams compete across 7 cities and 4 skill locations through timed quests, city conquest, and dual progression systems. Capture cities for victory points, hold skill locations to power up your team, and level your character through combat.
+A Minecraft datapack for team-based PvP conquest. Two teams compete across a configurable number of cities (7 by default) and 4 skill locations through timed quests, city conquest, and dual progression systems. Capture cities for victory points, hold skill locations to power up your team, and level your character through combat.
 
 **Pack format:** 121 (Minecraft 26.3)
 
@@ -143,6 +143,12 @@ Capture cities to gain benefits such as extra kit items or buffs. At the end of 
 ### Skill Locations
 
 4 Locations (Attack, Defense, Magic, Special) with a steady supply of troops to defeat for skill XP.
+
+### Locations and Slots
+
+Cities and skill locations are saved in a location library, so a map can hold more places than one game uses. Each game has city slots (City 1, City 2, ...) and the 4 skill slots; admins choose which saved location fills each slot from **Admin Menu → Config → Locations**, where they can also set how many cities a game uses (3 to 12), add new locations and delete unused ones. Picking a location that is already in another slot swaps the two. Slots can only change between games.
+
+Each location's spawn markers carry the location's own tag, so a location's markers only spawn troops while it is in a slot. To place markers for a new location, put it in a slot and use that slot's **Set Marker Location** egg (from the admin menu's Give Markers button): placing it assigns every spawn marker within 20 blocks to the location in that slot.
 
 ### Quests
 

@@ -39,20 +39,7 @@ execute if score @s playerClass matches 3 as @s[team=Team2] run function mythcra
 function mythcraft:leveling/character/setattributes
 
 # city rewards (dynamic from config)
-execute if score City1 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City1"}
-execute if score City1 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City1"}
-execute if score City2 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City2"}
-execute if score City2 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City2"}
-execute if score City3 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City3"}
-execute if score City3 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City3"}
-execute if score City4 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City4"}
-execute if score City4 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City4"}
-execute if score City5 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City5"}
-execute if score City5 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City5"}
-execute if score City6 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City6"}
-execute if score City6 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City6"}
-execute if score City7 cityOwnership matches 1 as @s[team=Team1] run function mythcraft:rewards/grant_city_rewards {cityId:"City7"}
-execute if score City7 cityOwnership matches 2 as @s[team=Team2] run function mythcraft:rewards/grant_city_rewards {cityId:"City7"}
+function mythcraft:rewards/grant_owned_city_rewards
 
 # the kit above includes every owned city's rewards, so nothing is left to catch up on
 scoreboard players operation @s rewardSeq = #latest captureSeq

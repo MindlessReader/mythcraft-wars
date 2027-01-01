@@ -1,2 +1,5 @@
-# Shows the cities navigation menu
-dialog show @s {type:"minecraft:multi_action",title:"Configure Cities",pause:true,columns:2,actions:[{label:{text:"City 1"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 101"}},{label:{text:"City 2"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 102"}},{label:{text:"City 3"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 103"}},{label:{text:"City 4"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 104"}},{label:{text:"City 5"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 105"}},{label:{text:"City 6"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 106"}},{label:{text:"City 7"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 107"}},{label:{text:"Back"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 17"}}]}
+# Cities config menu: one editor button per active city (the Locations screen changes which cities are in the game)
+data modify storage mythcraft:temp cfgActions set value []
+function mythcraft:config/helpers/city_buttons
+data modify storage mythcraft:temp cfgActions append value {label:{text:"Back"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 17"}}
+function mythcraft:config/show/cities_menu_show with storage mythcraft:temp

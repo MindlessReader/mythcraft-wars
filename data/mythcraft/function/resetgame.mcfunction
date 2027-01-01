@@ -74,14 +74,9 @@ scoreboard players set QuestTracker questReward 0
 scoreboard players set QuestTracker questLocation 0
 scoreboard players set QuestTracker endGame 0
 
-# Reset grace period timers and clear any lingering invulnerability
-scoreboard players set City1 graceTimer 0
-scoreboard players set City2 graceTimer 0
-scoreboard players set City3 graceTimer 0
-scoreboard players set City4 graceTimer 0
-scoreboard players set City5 graceTimer 0
-scoreboard players set City6 graceTimer 0
-scoreboard players set City7 graceTimer 0
+# Reset grace timers and ownership of every city slot (and remove troops of slots not in the game),
+# and clear any lingering invulnerability
+function mythcraft:locations/reset_slots
 execute as @e[tag=_gracePeriod] run data merge entity @s {Invulnerable:0b}
 tag @e[tag=_gracePeriod] remove _gracePeriod
 
@@ -114,16 +109,9 @@ data modify storage mythcraft:raidboss recentTransition set value 0b
 data modify storage mythcraft:raidboss spawnPending set value 0b
 data modify storage mythcraft:raidboss rewardText set value ""
 
-# reset city ownership: every city starts unaligned; respawn/sync_city replaces troops left from
-# the previous owner (including ones in unloaded chunks, once they load)
-scoreboard players set City1 cityOwnership 0
-scoreboard players set City2 cityOwnership 0
-scoreboard players set City3 cityOwnership 0
-scoreboard players set City4 cityOwnership 0
-scoreboard players set City5 cityOwnership 0
-scoreboard players set City6 cityOwnership 0
-scoreboard players set City7 cityOwnership 0
-function mythcraft:setup/sidebar_refresh
+# city ownership was reset by locations/reset_slots above: every city starts unaligned; respawn/sync_city
+# replaces troops left from the previous owner (including ones in unloaded chunks, once they load)
+function mythcraft:setup/sidebar_rebuild
 
 # reset city buff flags and recompute from config
 function mythcraft:rewards/update_city_buffs
