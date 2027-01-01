@@ -1,0 +1,2 @@
+# Params: $(delName), $(delConfirm)
+$dialog show @s {type:"minecraft:multi_action",title:"Delete XP preset?",pause:true,body:{type:"minecraft:plain_message",contents:["",{text:"Delete the preset "},{text:"$(delName)",color:"yellow"},{text:"? The current thresholds stay as they are."}]},columns:2,actions:[{label:{text:"Delete",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set $(delConfirm)"}},{label:{text:"Cancel"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set 27"}}]}

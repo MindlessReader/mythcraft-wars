@@ -151,6 +151,9 @@ data modify storage mythcraft:config xp.skill.level3 set value 180
 data modify storage mythcraft:config xp.skill.level4 set value 310
 data modify storage mythcraft:config xp.skill.level5 set value 500
 
+# XP scaling at game start: thresholds x (game length / refMinutes), skill thresholds also x (players per team / refTeamSize); 0 = off
+data modify storage mythcraft:config xp.scaling set value {refMinutes:56,refTeamSize:3}
+
 # Unaligned (initial state for unclaimed cities)
 data modify storage mythcraft:config teams.Unaligned.name set value "Unaligned"
 data modify storage mythcraft:config teams.Unaligned.color set value "#FFD700"

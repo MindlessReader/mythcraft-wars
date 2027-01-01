@@ -1,0 +1,2 @@
+# Saved XP threshold presets (kept by Reset to Defaults, like the location library)
+data modify storage mythcraft:config xp.presets set value [{name:"Slow",character:{level2:23,level3:45,level4:75,level5:120},skill:{level1:60,level2:150,level3:270,level4:465,level5:750}},{name:"Normal",character:{level2:15,level3:30,level4:50,level5:80},skill:{level1:40,level2:100,level3:180,level4:310,level5:500}},{name:"Fast",character:{level2:8,level3:15,level4:25,level5:40},skill:{level1:20,level2:50,level3:90,level4:155,level5:250}}]

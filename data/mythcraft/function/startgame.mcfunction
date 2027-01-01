@@ -20,6 +20,8 @@ schedule clear mythcraft:respawn/grace_tick
 
 # Reset everything left from the previous game
 function mythcraft:resetgame
+# Scale the XP thresholds for this game (length, players per team)
+function mythcraft:config/xp/scale
 scoreboard players set QuestTracker gameRunning 1
 
 # Read quest counts from config

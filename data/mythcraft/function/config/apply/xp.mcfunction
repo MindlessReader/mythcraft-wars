@@ -1,14 +1,8 @@
 # Applies XP threshold settings from the dialog
-# Parameters: $(charLvl2), $(charLvl3), $(charLvl4), $(charLvl5), $(skillLvl1), $(skillLvl2), $(skillLvl3), $(skillLvl4), $(skillLvl5)
-$data modify storage mythcraft:config xp.character.level2 set value $(charLvl2)
-$data modify storage mythcraft:config xp.character.level3 set value $(charLvl3)
-$data modify storage mythcraft:config xp.character.level4 set value $(charLvl4)
-$data modify storage mythcraft:config xp.character.level5 set value $(charLvl5)
-$data modify storage mythcraft:config xp.skill.level1 set value $(skillLvl1)
-$data modify storage mythcraft:config xp.skill.level2 set value $(skillLvl2)
-$data modify storage mythcraft:config xp.skill.level3 set value $(skillLvl3)
-$data modify storage mythcraft:config xp.skill.level4 set value $(skillLvl4)
-$data modify storage mythcraft:config xp.skill.level5 set value $(skillLvl5)
+# Parameters: $(charLvl2)..$(charLvl5), $(skillLvl1)..$(skillLvl5), $(refMinutes), $(refTeamSize)
+$data modify storage mythcraft:config xp.character set value {level2:$(charLvl2),level3:$(charLvl3),level4:$(charLvl4),level5:$(charLvl5)}
+$data modify storage mythcraft:config xp.skill set value {level1:$(skillLvl1),level2:$(skillLvl2),level3:$(skillLvl3),level4:$(skillLvl4),level5:$(skillLvl5)}
+$data modify storage mythcraft:config xp.scaling set value {refMinutes:$(refMinutes),refTeamSize:$(refTeamSize)}
 # Sync config values into scoreboards
 function mythcraft:config/sync_xp
 # Navigate back to main menu

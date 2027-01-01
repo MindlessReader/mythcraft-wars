@@ -1,0 +1,2 @@
+# Params: $(presetActions), $(presetName)
+$dialog show @s {type:"minecraft:multi_action",title:"XP Presets",pause:true,body:{type:"minecraft:plain_message",contents:["",{text:"Current thresholds: "},{text:"$(presetName)",color:"yellow"},{text:"\n\nLoading a preset replaces the character and skill thresholds. To save a new one, type a name in the XP screen and click Save as Preset.",color:"gray"}]},columns:2,actions:$(presetActions)}

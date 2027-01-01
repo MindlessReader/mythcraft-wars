@@ -93,6 +93,8 @@ Earned through combat XP (+1 per troop kill, +3 per player kill). Affects weapon
 
 Earned by your team grinding for XP at the four skill locations. Enchantments apply to all team members.
 
+The XP needed per level comes from a preset (Slow, Normal, Fast, or your own, chosen in Config → XP & Leveling). At game start the thresholds scale with the game's length, and skill thresholds also with the number of players per team (reference: a 56-minute game with 3 players per team).
+
 #### Attack
 
 | Level | Effects |

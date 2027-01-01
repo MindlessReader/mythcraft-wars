@@ -263,8 +263,8 @@ fn("markers/setcity_slot", ["Run as a placed \"Set Marker Location\" egg: store 
 # ---- admin navigation ---------------------------------------------------------------------------------------
 nav = ["# Admin dialog navigation: buttons use `trigger adminNav set <id>` instead of running functions",
        "# directly, so the client doesn't ask for confirmation on every click (it does for op-level commands).",
-       "# Runs as an admin from tick. Ids: 8-26 static screens, 90 teleport here, 1NN/11NN.. city editors",
-       "# (10NN-14NN, NN = slot number with two digits), 15NN manual conquer, 20K-23K skill editors, 3NN/4K location slots, 500+ library indices.",
+       "# Runs as an admin from tick. Ids: 8-27 static screens, 90 teleport here, 1NN/11NN.. city editors",
+       "# (10NN-14NN, NN = slot number with two digits), 15NN manual conquer, 20K-23K skill editors, 3NN/4K location slots, 500+ library indices, 900+/1600+ XP presets.",
        "scoreboard players operation #nav adminNav = @s adminNav",
        "scoreboard players set @s adminNav 0"]
 static = {8: "config/show/cities_menu", 9: "config/show/skills_menu", 10: "config/show/teams_menu", 11: "config/edit/general",
@@ -272,7 +272,7 @@ static = {8: "config/show/cities_menu", 9: "config/show/skills_menu", 10: "confi
           16: "config/refresh", 17: "config/open", 18: "config/edit/team {teamId:Team1,teamNum:1}",
           19: "config/edit/team {teamId:Team2,teamNum:2}", 20: "config/edit/unaligned", 21: "config/teleport_nav_back",
           22: "locations/open", 23: "locations/change_count {delta:-1}", 24: "locations/change_count {delta:1}",
-          25: "locations/new", 26: "locations/delete_menu"}
+          25: "locations/new", 26: "locations/delete_menu", 27: "config/xp/presets"}
 for i, f in static.items():
     nav.append("execute if score #nav adminNav matches %d run function mythcraft:%s" % (i, f))
 # city editors: id = k * 100 + n; dialogs write it as "<k>$(cityPad)" (cityPad: n with two digits, from mythcraft:nav cityPads)
@@ -288,6 +288,8 @@ nav.append("execute if score #nav adminNav matches 301..%d run function mythcraf
 nav.append("execute if score #nav adminNav matches %d..%d run function mythcraft:locations/nav_slot" % (301 + SKILL_LOC_BASE, 304 + SKILL_LOC_BASE))
 nav.append("execute if score #nav adminNav matches 500..699 run function mythcraft:locations/nav_pick")
 nav.append("execute if score #nav adminNav matches 700..899 run function mythcraft:locations/nav_delete")
+nav.append("execute if score #nav adminNav matches 900..999 run function mythcraft:config/xp/nav_preset")
+nav.append("execute if score #nav adminNav matches 1600..1649 run function mythcraft:config/xp/nav_preset")
 nav.append("execute if score #nav adminNav matches 90 run function mythcraft:config/apply/teleport_here with storage mythcraft:nav teleportHere")
 fn("admin/nav", [], nav)
 

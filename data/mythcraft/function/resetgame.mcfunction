@@ -26,6 +26,11 @@ tag @a remove enableTroops
 scoreboard players set Team1 victoryPoints 0
 scoreboard players set Team2 victoryPoints 0
 
+# Unscaled XP thresholds until the next game starts
+scoreboard players set #lengthPct xpThresholds 100
+scoreboard players set #teamPct xpThresholds 100
+function mythcraft:config/sync_xp
+
 # Reset skill XP and levels
 scoreboard players set Team1 xpAttack 0
 scoreboard players set Team1 xpDefense 0

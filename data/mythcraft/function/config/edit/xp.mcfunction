@@ -8,4 +8,9 @@ data modify storage mythcraft:temp currentSkillLvl2 set from storage mythcraft:c
 data modify storage mythcraft:temp currentSkillLvl3 set from storage mythcraft:config xp.skill.level3
 data modify storage mythcraft:temp currentSkillLvl4 set from storage mythcraft:config xp.skill.level4
 data modify storage mythcraft:temp currentSkillLvl5 set from storage mythcraft:config xp.skill.level5
+data modify storage mythcraft:temp currentRefMinutes set from storage mythcraft:config xp.scaling.refMinutes
+data modify storage mythcraft:temp currentRefTeamSize set from storage mythcraft:config xp.scaling.refTeamSize
+function mythcraft:config/xp/detect_preset
+execute store result storage mythcraft:temp lengthPct int 1 run scoreboard players get #lengthPct xpThresholds
+execute store result storage mythcraft:temp teamPct int 1 run scoreboard players get #teamPct xpThresholds
 function mythcraft:config/show/xp with storage mythcraft:temp

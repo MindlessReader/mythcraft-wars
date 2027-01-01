@@ -21,6 +21,9 @@ execute unless data storage mythcraft:config cities.City1.raidBossPool run funct
 execute unless data storage mythcraft:config game.gracePeriodDuration run data modify storage mythcraft:config game.gracePeriodDuration set value 60
 # initialize XP threshold config if missing (for worlds created before configurable XP thresholds)
 execute unless data storage mythcraft:config xp run function mythcraft:config/init_xp
+# XP presets and scaling (for worlds created before them)
+execute unless data storage mythcraft:config xp.presets run function mythcraft:config/xp/init_presets
+execute unless data storage mythcraft:config xp.scaling run data modify storage mythcraft:config xp.scaling set value {refMinutes:56,refTeamSize:3}
 
 # location library (worlds from before locations: one location per existing slot) and active city slots
 scoreboard objectives add cityActive dummy
@@ -245,6 +248,7 @@ scoreboard players set C_3 mathCounter 3
 scoreboard players set C_4 mathCounter 4
 scoreboard players set C_20 mathCounter 20
 scoreboard players set C_60 mathCounter 60
+scoreboard players set C_100 mathCounter 100
 
 # quests
 scoreboard objectives add questKills dummy
