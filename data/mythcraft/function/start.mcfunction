@@ -29,6 +29,7 @@ execute unless data storage mythcraft:config xp.scaling run data modify storage 
 scoreboard objectives add cityActive dummy
 scoreboard objectives add markerSlot dummy
 scoreboard objectives add markerVer dummy
+scoreboard objectives add mvCarrier dummy
 execute unless score #markerVer markerVer matches -2147483648.. run scoreboard players set #markerVer markerVer 0
 scoreboard players add #markerVer markerVer 1
 execute unless data storage mythcraft:config locations run function mythcraft:locations/migrate
