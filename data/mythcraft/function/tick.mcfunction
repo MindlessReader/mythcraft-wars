@@ -47,6 +47,7 @@ execute as @e[type=area_effect_cloud,tag=fireball_spell] at @s run function myth
 # Fireball burn tick (player-attributed DoT)
 execute as @e[tag=_fireballBurn] at @s run function mythcraft:spells/fireburntick
 #Markers
+function mythcraft:admin/markers_view/tick
 execute as @e[type=marker,tag=setmarker] at @s run function mythcraft:markers/setcity
 
 # Player menu (sub-dialog navigation via triggers)
@@ -81,6 +82,7 @@ execute as @a[tag=admin,scores={adminAction=9}] run function mythcraft:admin/del
 execute as @a[tag=admin,scores={adminAction=10}] run function mythcraft:admin/delete_markers_confirm
 execute as @a[tag=admin,scores={adminAction=11}] run function mythcraft:admin/reset_game
 execute as @a[tag=admin,scores={adminAction=12}] run function mythcraft:admin/reset_game_confirm
+execute as @a[tag=admin,scores={adminAction=13}] run function mythcraft:admin/toggle_markers
 execute as @a[tag=admin,scores={adminAction=20}] run function mythcraft:admin/marker/stop
 execute as @a[tag=admin,scores={adminAction=21}] run function mythcraft:admin/marker/confirm
 
