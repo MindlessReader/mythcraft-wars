@@ -1,4 +1,4 @@
-# Params: $(load), $(del) (adminNav ids); the label comes from iter[0].name
-$data modify storage mythcraft:temp presetActions append value {label:["",{text:"Load "},{text:""}],width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set $(load)"}}
+# Params: $(load), $(del) (adminNav ids), $(c2)..$(c5), $(s1)..$(s5) (thresholds, shown when hovering Load); the label comes from iter[0].name
+$data modify storage mythcraft:temp presetActions append value {label:["",{text:"Load "},{text:""}],tooltip:["",{text:"Character levels 2-5\n",color:"gray"},{text:"$(c2) / $(c3) / $(c4) / $(c5)"},{text:"\nSkill levels 1-5\n",color:"gray"},{text:"$(s1) / $(s2) / $(s3) / $(s4) / $(s5)"}],width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set $(load)"}}
 data modify storage mythcraft:temp presetActions[-1].label[2].text set from storage mythcraft:temp iter[0].name
 $data modify storage mythcraft:temp presetActions append value {label:{text:"Delete",color:"red"},width:150,action:{type:"minecraft:run_command",command:"trigger adminNav set $(del)"}}
