@@ -120,6 +120,8 @@ execute as @e[type=vex,team=] run function mythcraft:troops/vex_team
 # (predicate instead of nbt={Size:0}; the predicate counts sizes from 1, so NBT Size 0 = size 1. nbt checks copy each slime's full data every tick)
 execute as @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[type=slime,tag=cityTroop,predicate=mythcraft:slime_smallest]
+# the Slime King raid boss splits when it dies (on 26.3 at the moment of death): remove the pieces the next tick, out of sight
+execute as @e[type=slime,tag=raidBoss,predicate=mythcraft:slime_smallest] at @s run function mythcraft:raidboss/remove_split
 
 # god mode: one-hit strength + bypass troop grace period (separate from debugMode to avoid log spam).
 # Automated test runs set #godModeOff mathCounter to 1 so a god mode player joining can't change the results

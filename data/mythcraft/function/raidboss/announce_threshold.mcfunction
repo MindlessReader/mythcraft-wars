@@ -10,15 +10,10 @@ execute if data storage mythcraft:temp {percent:"75%"} run data modify storage m
 execute if data storage mythcraft:temp {percent:"50%"} run data modify storage mythcraft:raidboss announced50 set value 1b
 execute if data storage mythcraft:temp {percent:"25%"} run data modify storage mythcraft:raidboss announced25 set value 1b
 
-# Grant 5 character XP to the player who triggered the threshold
-scoreboard players add @s characterXP 5
-function mythcraft:leveling/character/checklevel
-
-# Grant 5 skill XP if boss is at a skill location
-function mythcraft:raidboss/grant_skill_xp {amount:5}
-
-# Assassin totem charge (+5 per threshold)
-execute if score @s playerClass matches 2 run function mythcraft:totem/charge {amount:5}
+# Rewards for the player whose hit crossed the threshold (on_hit). When other damage crossed it (poll), the reward
+# is kept for the next player to hit the boss (raidBossPending, paid out by on_hit / on_kill)
+execute if entity @s[type=player] run function mythcraft:raidboss/threshold_rewards
+execute unless entity @s[type=player] run scoreboard players add RaidBoss raidBossPending 1
 
 # Resolve last-hit team display info
 execute if score RaidBoss raidBossLastHit matches 1 run data modify storage mythcraft:temp teamName set from storage mythcraft:config teams.Team1.name
@@ -29,5 +24,6 @@ execute if score RaidBoss raidBossLastHit matches 2 run data modify storage myth
 # Copy boss display name into temp for the message
 data modify storage mythcraft:temp bossDisplayName set from storage mythcraft:raidboss bossDisplayName
 
-# Call message function with resolved params
+# Call message function with resolved params (no team named if nobody has hit the boss yet)
+execute if score RaidBoss raidBossLastHit matches 0 run return run function mythcraft:raidboss/announce_threshold_msg_none with storage mythcraft:temp
 function mythcraft:raidboss/announce_threshold_msg with storage mythcraft:temp

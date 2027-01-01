@@ -4,6 +4,7 @@
 # Abort if already spawned or game is over
 execute unless score RaidBoss raidBossState matches 0 run return 0
 execute if score QuestTracker endGame matches 2 run return 0
+execute if data storage mythcraft:raidboss {restoring:1b} run return 0
 
 # Transition flag check: if within 15s of a quest start/end, delay by 15s
 execute if data storage mythcraft:raidboss {recentTransition:1b} run schedule function mythcraft:raidboss/try_spawn 15s

@@ -21,5 +21,8 @@ execute if entity @a[tag=debugMode] run function mythcraft:debug/raidboss_hit wi
 # Check HP thresholds for announcements
 function mythcraft:raidboss/check_thresholds
 
+# Threshold rewards kept from thresholds that other damage crossed go to this player
+execute if score RaidBoss raidBossPending matches 1.. run function mythcraft:raidboss/pending_rewards
+
 # Revoke advancement for reuse
 advancement revoke @s only mythcraft:kill/raidboss_hit

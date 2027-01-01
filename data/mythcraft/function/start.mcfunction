@@ -51,6 +51,10 @@ function mythcraft:setup/configteam with storage mythcraft:config teams.Team2
 team modify Unaligned color yellow
 
 bossbar add mythcraft:victorypointsbar "Victory Points"
+# Raid boss bar: boss name + health, shown to players near the boss by raidboss/poll (no-op if it already exists)
+bossbar add mythcraft:raidboss "Raid Boss"
+bossbar set mythcraft:raidboss color purple
+execute if score RaidBoss raidBossState matches 1 run schedule function mythcraft:raidboss/poll 5t
 bossbar set mythcraft:victorypointsbar visible true
 bossbar set mythcraft:victorypointsbar style progress
 data modify storage mythcraft:temp team1Name set from storage mythcraft:config teams.Team1.name
@@ -198,6 +202,8 @@ scoreboard objectives add _xpFill dummy
 scoreboard objectives add raidBossHP dummy
 scoreboard objectives add raidBossMaxHP dummy
 scoreboard objectives add raidBossState dummy
+# threshold rewards waiting for the next player to hit the boss (thresholds crossed by non-player damage)
+scoreboard objectives add raidBossPending dummy
 scoreboard objectives add raidBossLastHit dummy
 scoreboard objectives add cleanupTimer dummy
 

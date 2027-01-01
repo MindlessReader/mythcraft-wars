@@ -158,6 +158,6 @@ Throughout the game, quests appear with various objectives and grant victory poi
 
 ### Raid Bosses
 
-Once during the game, a special Raid Boss will spawn at a random location and persist indefinitely. It grants extra XP and various rewards when defeated.
+Once during the game, a special Raid Boss will spawn at a random location and persist indefinitely. It grants extra XP and various rewards when defeated. While you're near it, a second boss bar shows its health. If it dies to anything other than a player, it comes back at the same place with the health it had.
 
 ![Player Menu](images/raid_boss.png)

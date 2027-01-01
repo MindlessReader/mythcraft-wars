@@ -13,6 +13,8 @@ schedule clear mythcraft:endgame
 schedule clear mythcraft:endgame_actionbar
 schedule clear mythcraft:raidboss/try_spawn
 schedule clear mythcraft:raidboss/monitor
+schedule clear mythcraft:raidboss/poll
+bossbar set mythcraft:raidboss players
 schedule clear mythcraft:raidboss/cleanup_splits
 schedule clear mythcraft:raidboss/clear_transition_flag
 schedule clear mythcraft:raidboss/spawn_loop
@@ -105,8 +107,10 @@ scoreboard players set RaidBoss raidBossState 0
 scoreboard players set RaidBoss raidBossHP 0
 scoreboard players set RaidBoss raidBossMaxHP 0
 scoreboard players set RaidBoss raidBossLastHit 0
+scoreboard players set RaidBoss raidBossPending 0
 data modify storage mythcraft:raidboss recentTransition set value 0b
 data modify storage mythcraft:raidboss spawnPending set value 0b
+data modify storage mythcraft:raidboss restoring set value 0b
 data modify storage mythcraft:raidboss rewardText set value ""
 
 # city ownership was reset by locations/reset_slots above: every city starts unaligned; respawn/sync_city

@@ -18,6 +18,9 @@ function mythcraft:raidboss/grant_skill_xp {amount:10}
 # Assassin totem: fully charge on raid boss kill (large value, clamped to max by charge function)
 execute if score @s playerClass matches 2 run function mythcraft:totem/charge {amount:999}
 
+# Threshold rewards still kept from thresholds that other damage crossed go to the killer
+execute if score RaidBoss raidBossPending matches 1.. run function mythcraft:raidboss/pending_rewards
+
 # Kill surviving twin (if this is a twin boss)
 kill @e[tag=raidBossTwin]
 

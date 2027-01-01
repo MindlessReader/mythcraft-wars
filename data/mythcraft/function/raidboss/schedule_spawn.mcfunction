@@ -14,10 +14,12 @@ scoreboard players set RaidBoss raidBossState 0
 scoreboard players set RaidBoss raidBossHP 0
 scoreboard players set RaidBoss raidBossMaxHP 0
 scoreboard players set RaidBoss raidBossLastHit 0
+scoreboard players set RaidBoss raidBossPending 0
 data modify storage mythcraft:raidboss announced75 set value 0b
 data modify storage mythcraft:raidboss announced50 set value 0b
 data modify storage mythcraft:raidboss announced25 set value 0b
 data remove storage mythcraft:raidboss winner
+data modify storage mythcraft:raidboss restoring set value 0b
 
 # If slot 0 (pre-game), schedule spawn now within safe window [15, preGameDuration-15]
 execute if score _raidSlot mathCounter matches 0 run function mythcraft:raidboss/schedule_pregame_spawn
