@@ -56,6 +56,12 @@ function mythcraft:raidboss/schedule_spawn
 tag @a[team=Team1] add enableTroops
 tag @a[team=Team2] add enableTroops
 
+# save each player's own inventory and XP (given back when the game ends), then hand out the team kit
+execute as @a[team=Team1] run function mythcraft:inventory/save
+execute as @a[team=Team2] run function mythcraft:inventory/save
+execute as @a[team=Team1] run function mythcraft:rekit
+execute as @a[team=Team2] run function mythcraft:rekit
+
 function mythcraft:respawn/respawn_pass
 function mythcraft:respawn/regen_check
 function mythcraft:respawn/regen_tick

@@ -7,6 +7,9 @@ tag @a remove mwAudience
 tag @a[tag=mwTeam] add mwAudience
 tag @a[tag=admin] add mwAudience
 
+# once no game runs, give saved inventories back (@e: living players only, so the dead get theirs on respawn)
+execute unless score QuestTracker gameRunning matches 1 as @e[type=player,tag=mwInvSaved] at @s run function mythcraft:inventory/restore
+
 # deaths outside a game (or off the teams) never rekit
 execute unless score QuestTracker gameRunning matches 1 run scoreboard players reset @a[scores={needsRekit=1..}] needsRekit
 scoreboard players reset @a[tag=!mwTeam,scores={needsRekit=1..}] needsRekit

@@ -18,6 +18,7 @@ scoreboard players set @s _wasBlocking 0
 scoreboard players set @s mortarCooldown 0
 scoreboard players set @s _crossbowLoaded 0
 scoreboard players set @s _mortarLoaded 0
-function mythcraft:rekit
+# the class kit comes with the game (startgame); between games this only sets the class
+execute if score QuestTracker gameRunning matches 1 run function mythcraft:rekit
 scoreboard players set @s selectClass 0
 scoreboard players enable @s selectClass

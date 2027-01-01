@@ -8,6 +8,8 @@ tag @s remove _fbTeam1
 tag @s remove _fbTeam2
 
 # clear items
+# a player's first kit of the game (late joiners) saves their own inventory first
+execute unless entity @s[tag=mwInvSaved] run function mythcraft:inventory/save
 clear @s
 
 # default class for anyone without one
